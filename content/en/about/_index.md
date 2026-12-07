@@ -21,6 +21,17 @@ officers:
   - role: "Treasurer"
     name: "Dave Daft"
     callsign: "KF0BBB"
+
+# Link cards shown in the "Club Records" section below.
+documents:
+  - title: "Meeting Records"
+    description: "Meeting minutes and treasurer's reports"
+    url: "/about/minutes/"
+    icon: "records"
+  - title: "Constitution and By-Laws"
+    description: "Our governing documents"
+    url: "/about/bylaws/"
+    icon: "bylaws"
 ---
 
 ## Who We Are
@@ -31,10 +42,6 @@ Welcome to Newton Amateur Radio Association. We are in the midst of a website up
 
 {{< officers >}}
 
-## Meeting Records
+## Club Records
 
-- [Meeting minutes and treasurer's reports](/about/minutes/)
-
-## Governing Documents
-
-- [Constitution and By-Laws](/about/bylaws/)
+{{< doclinks >}}
