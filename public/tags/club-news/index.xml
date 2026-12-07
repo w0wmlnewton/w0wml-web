@@ -13,7 +13,7 @@
       <link>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</link>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</guid>
-      <description>&lt;p&gt;This is a &lt;strong&gt;sample post&lt;/strong&gt; so you can see how News looks. It will not appear on the live site while &lt;code&gt;draft: true&lt;/code&gt; is set.&lt;/p&gt;&#xA;&lt;p&gt;To write a real one, run &lt;code&gt;hugo new posts/my-first-post.md&lt;/code&gt; (it starts as a draft), write your announcement below the front matter, then remove the &lt;code&gt;draft&lt;/code&gt; line to publish.&lt;/p&gt;&#xA;&lt;p&gt;Photos, tables and lists work the same way as on any other page:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Meeting reminders&lt;/li&gt;&#xA;&lt;li&gt;Field Day and event recaps&lt;/li&gt;&#xA;&lt;li&gt;Net schedule changes&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+      <description>&lt;p&gt;Welcome to the new W0WML Website. More content to come as we rebuild information and content to share with the ham radio community&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

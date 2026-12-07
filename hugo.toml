@@ -79,6 +79,7 @@ defaultContentLanguage = "en"
 
   [params.social]
     github = "https://github.com/w0wmlnewton"
+    facebook = "https://www.facebook.com/W0WML"
     linkedin = ""
     twitter = ""
     email = "info@w0wml.org"
