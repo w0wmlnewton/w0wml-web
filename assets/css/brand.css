@@ -271,6 +271,22 @@ body,
 .search-result-summary mark {
   background-color: var(--accent-mid-purple-rgba-02);
 }
+/* the theme hardcodes white text for the (dark) overlay; follow the theme tokens so light mode is readable */
+.search-input { color: var(--text-primary); }
+.search-input::placeholder { color: var(--text-muted); }
+.search-input-icon,
+.search-input-clear,
+.search-modal-close { color: var(--text-muted); }
+.search-input-clear:hover,
+.search-modal-close:hover { color: var(--accent-primary); }
+.search-result-title,
+.search-result-title mark,
+.search-result-summary mark { color: var(--text-primary); }
+.search-result-summary { color: var(--text-secondary); }
+.search-result-date,
+.search-result-empty { color: var(--text-muted); }
+.search-result-item { border-bottom-color: var(--glass-border); }
+.search-result-item:hover { background-color: var(--accent-primary-rgba-03); }
 
 /* pagination (light) */
 [data-theme="light"] .pagination-link,
