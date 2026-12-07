@@ -1,0 +1,347 @@
+/* ==========================================================================
+   W0WML / Newton Amateur Radio Association — brand layer
+   Loaded AFTER the mana theme bundle (see layouts/partials/head/css.html).
+
+   The theme's variables are still named for its original purple palette
+   (--accent-light-purple, etc.). We keep those names so theme CSS keeps
+   working, but remap their VALUES to the W0WML brand. Roles:
+
+     --accent-primary       main accent: borders, hovers, links, progress bar
+     --accent-light-purple  secondary accent: active nav, tags, glows
+     --accent-mid-purple-*  faint tints behind panels / focus rings
+     --accent-hover         hover state
+
+   Dark mode : gold leads (high contrast on navy), light blue is secondary.
+   Light mode: medium blue leads, navy is secondary. Gold is decoration only
+               in light mode (it fails contrast as text on white).
+   ========================================================================== */
+
+/* ---- Brand palette (from the W0WML brand guide) --------------------------- */
+:root {
+  --brand-blue: #0560bb; /* Medium Blue — primary   */
+  --brand-navy: #004090; /* Navy Blue   — text/outlines */
+  --brand-navy-deep: #002868; /* logo ring navy; darkest brand surface */
+  --brand-gold: #f8c820; /* Gold        — accents   */
+  --brand-red: #f0141c; /* Signal Red  — radio arcs / alerts / "on air" */
+  --brand-gray: #aeb6bf; /* Signal Gray — inner arcs */
+  --brand-white: #ffffff;
+}
+
+/* ==========================================================================
+   DARK MODE (theme default). Scoped so it can never leak into light mode.
+   ========================================================================== */
+:root:not([data-theme="light"]) {
+  --bg-deep: #040c1f;
+  --bg-primary: var(--bg-deep);
+
+  --text-primary: #eef3fb; /* 17.5:1 on bg-deep */
+  --text-secondary: #c5d2e6;
+  --text-muted: #94a6c4; /* 7.9:1 */
+
+  --glass-surface: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(150, 190, 255, 0.16);
+  --border-color: var(--glass-border);
+
+  --accent-primary: var(--brand-gold);
+  --accent-hover: #ffd84d;
+  --accent-secondary: #5aa7ff;
+  --accent-mid-purple: #5aa7ff;
+  --accent-light-purple: #8ec1ff; /* light brand blue */
+  --primary-color: var(--accent-primary);
+
+  --accent-primary-rgba-03: rgba(248, 200, 32, 0.3);
+  --accent-primary-rgba-05: rgba(248, 200, 32, 0.5);
+  --accent-light-purple-rgba-01: rgba(142, 193, 255, 0.1);
+  --accent-light-purple-rgba-03: rgba(142, 193, 255, 0.3);
+  --accent-mid-purple-rgba-05: rgba(90, 167, 255, 0.05);
+  --accent-mid-purple-rgba-01: rgba(90, 167, 255, 0.1);
+  --accent-mid-purple-rgba-02: rgba(90, 167, 255, 0.2);
+
+  --tag-bg: rgba(5, 96, 187, 0.28);
+  --tag-color: #a9d0ff;
+
+  --yellow-accent: var(--brand-gold);
+  --yellow-hover: #e0b214;
+
+  /* Brand-specific (new) */
+  --body-glow-inner: rgba(0, 64, 144, 0.38);
+  --body-glow-mid: rgba(3, 18, 48, 0.55);
+  --header-bg: rgba(4, 12, 31, 0.86);
+  --overlay-bg: rgba(6, 18, 44, 0.9);
+  --logo-name-color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   LIGHT MODE
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-deep: #ffffff;
+  --bg-primary: #ffffff;
+
+  --text-primary: #0b1b36; /* 17.2:1 on white */
+  --text-secondary: #384a68; /* 8.9:1 */
+  --text-muted: #566784; /* 5.7:1 */
+
+  --glass-surface: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(0, 64, 144, 0.2);
+  --glass-block: rgba(255, 255, 255, 0.88);
+  --border-color: var(--glass-border);
+
+  --accent-primary: var(--brand-blue); /* 6.2:1 on white */
+  --accent-hover: var(--brand-navy);
+  --accent-secondary: var(--brand-navy);
+  --accent-mid-purple: var(--brand-blue);
+  --accent-light-purple: var(--brand-navy);
+  --primary-color: var(--accent-primary);
+
+  --accent-primary-rgba-03: rgba(5, 96, 187, 0.3);
+  --accent-primary-rgba-05: rgba(5, 96, 187, 0.5);
+  --accent-light-purple-rgba-01: rgba(0, 64, 144, 0.08);
+  --accent-light-purple-rgba-03: rgba(0, 64, 144, 0.3);
+  --accent-mid-purple-rgba-05: rgba(5, 96, 187, 0.05);
+  --accent-mid-purple-rgba-01: rgba(5, 96, 187, 0.1);
+  --accent-mid-purple-rgba-02: rgba(5, 96, 187, 0.2);
+
+  --tag-bg: rgba(5, 96, 187, 0.1);
+  --tag-color: var(--brand-navy);
+
+  --yellow-accent: var(--brand-gold);
+  --yellow-hover: #e0b214;
+
+  --body-glow-inner: rgba(5, 96, 187, 0.11);
+  --body-glow-mid: rgba(226, 237, 252, 0.55);
+  --header-bg: rgba(255, 255, 255, 0.86);
+  --overlay-bg: rgba(255, 255, 255, 0.92);
+  --logo-name-color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Page background — navy glow (dark) / soft blue wash (light)
+   ========================================================================== */
+body,
+[data-theme="light"] body {
+  background-image: radial-gradient(
+    circle at center,
+    var(--body-glow-inner) 0%,
+    var(--body-glow-mid) 40%,
+    var(--bg-deep) 100%
+  );
+}
+
+.post-toc,
+[data-theme="light"] .post-toc {
+  background-image: radial-gradient(
+    circle at center,
+    var(--body-glow-inner) 0%,
+    var(--body-glow-mid) 40%,
+    var(--bg-deep) 100%
+  );
+}
+
+/* ==========================================================================
+   Header — gold rule echoes the gold ring on the logo
+   ========================================================================== */
+.sticky-header,
+[data-theme="light"] .sticky-header {
+  background-color: var(--header-bg);
+  border-bottom: 2px solid var(--brand-gold);
+}
+
+.header-logo {
+  /* the logo link is now a flex row; let the text truncate, not the badge */
+  overflow: visible;
+}
+
+.header-logo .logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: block;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  min-width: 0;
+}
+
+.logo-call {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.logo-name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--logo-name-color);
+  white-space: nowrap;
+}
+
+.header-logo .logo-link:hover .logo-call {
+  color: var(--accent-primary);
+}
+
+/* Narrow screens: badge + callsign only, the club name lives in the hero */
+@media (max-width: 520px) {
+  .logo-name {
+    display: none;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ==========================================================================
+   Hero / About logo
+   ========================================================================== */
+.hero-logo {
+  max-width: min(100%, 460px);
+  /* gold halo in dark mode, soft blue in light (via --accent-primary-rgba-03) */
+  filter: drop-shadow(0 0 22px var(--accent-primary-rgba-03));
+}
+
+.about-page-avatar {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  filter: drop-shadow(0 0 14px var(--accent-primary-rgba-03));
+}
+
+/* On-air style helper for future use: <span class="badge-live">On air</span> */
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  /* brand red darkened a touch: pure #f0141c is 4.4:1 with white text, this clears AA */
+  background: #da1019;
+}
+
+/* Theme-aware brand images: <img class="brand-img-light"> + <img class="brand-img-dark"> */
+.brand-img-dark {
+  display: none;
+}
+:root:not([data-theme="light"]) .brand-img-light {
+  display: none;
+}
+:root:not([data-theme="light"]) .brand-img-dark {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Hardcoded purple in theme files that bypass the variables
+   ========================================================================== */
+/* search overlay */
+.search-input-wrapper,
+.search-results {
+  background: var(--overlay-bg);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    0 0 10px var(--accent-primary-rgba-03);
+}
+.search-result-title mark {
+  background-color: var(--accent-primary-rgba-03);
+}
+.search-result-summary mark {
+  background-color: var(--accent-mid-purple-rgba-02);
+}
+
+/* pagination (light) */
+[data-theme="light"] .pagination-link,
+[data-theme="light"] .pagination-number {
+  background-color: var(--accent-mid-purple-rgba-01);
+}
+
+/* code blocks */
+.code-block-header {
+  background: var(--overlay-bg);
+}
+[data-theme="light"] .code-block-wrapper,
+[data-theme="light"] .code-block-copy,
+[data-theme="light"] .code-block-toggle {
+  border-color: var(--glass-border);
+}
+[data-theme="light"] .code-block-header {
+  border-bottom-color: var(--glass-border);
+}
+
+/* inline code inside alerts (light) */
+[data-theme="light"] .post-content-main .alert-content code {
+  background-color: var(--accent-mid-purple-rgba-01);
+}
+
+/* skip link: dark text on gold (dark) / white on blue (light) — both pass AA */
+.skip-to-main {
+  color: var(--bg-deep);
+}
+
+/* ==========================================================================
+   Tables — the mana theme ships no table styling. Net schedules, repeater
+   lists and band plans are core content for the club, so style them here.
+   ========================================================================== */
+.post-content-main table,
+.about-content-full table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.post-content-main th,
+.post-content-main td,
+.about-content-full th,
+.about-content-full td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.post-content-main th,
+.about-content-full th {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--accent-mid-purple-rgba-05);
+  border-bottom: 2px solid var(--brand-gold);
+}
+
+.post-content-main tbody tr:hover,
+.about-content-full tbody tr:hover {
+  background: var(--accent-mid-purple-rgba-05);
+}
+
+/* wide tables scroll sideways on phones instead of blowing out the layout */
+@media (max-width: 640px) {
+  .post-content-main table,
+  .about-content-full table {
+    display: block;
+    overflow-x: auto;
+  }
+}

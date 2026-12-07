@@ -41,11 +41,28 @@ defaultContentLanguage = "en"
 [params]
   enableIntegrity = false
   relatedPostsCount = 3
-  description = "Newton Amaateur Radio Assocation. Connecting Amaateur Radio Operators in Jasper and Poweshiek Counties!"
-  author = "Your Name"
-  heroTitleLine1 = "Newton Amatuer Radio Assocation, Inc"
+  description = "Newton Amateur Radio Association. Connecting Amateur Radio Operators in Jasper and Poweshiek Counties!"
+  author = "Newton Amateur Radio Association"
+  heroTitleLine1 = "Newton Amateur Radio Association, Inc"
   heroTitleLine2 = ""
   footerText = ""
+
+  # --- Branding -------------------------------------------------------------
+  # Header badge + callsign (see layouts/partials/header.html)
+  [params.brand]
+    callsign = "W0WML"
+    name = "Newton Amateur Radio Association"
+    logo = "/images/logo.png"
+
+  # Hero + About logos. `avatar.url` is also what Open Graph / Twitter cards use
+  # as the default share image, so it must be an absolute URL (1200x630 card).
+  [params.avatar]
+    url = "https://www.w0wml.org/images/og-default.png"
+    [params.avatar.home]
+      url = "/images/logo.png"
+      assetPath = "images/logo.png"  # used for JSON-LD publisher logo
+    [params.avatar.about]
+      url = "/images/logo.png"
 
   [params.social]
     github = "https://github.com/w0wmlnewton"
@@ -63,7 +80,7 @@ defaultContentLanguage = "en"
 
   [params.copyright]
     startYear = 1984
-    owner = "Newton Amatuer Radio Assocation, Inc"
+    owner = "Newton Amateur Radio Association, Inc"
 
   [params.admonitions]
     alertStyle = "favicon"
@@ -75,15 +92,15 @@ defaultContentLanguage = "en"
 
 [languages.en]
   languageCode = "en-US"
-  languageName = "English"
-  languageDirection = "ltr"
+  label = "English"
+  direction = "ltr"
   contentDir = "content/en"
   weight = 1
-  title = " Newton Amatuer Radio Assocation | W0WML"
+  title = "Newton Amateur Radio Association | W0WML"
 
   [languages.en.params]
-    description = "Newton Amaateur Radio Assocation. Connecting Amaateur Radio Operators in Jasper and Poweshiek Counties!"
-    heroTitleLine1 = "Newton Amatuer Radio Assocation, Inc"
+    description = "Newton Amateur Radio Association. Connecting Amateur Radio Operators in Jasper and Poweshiek Counties!"
+    heroTitleLine1 = "Newton Amateur Radio Association, Inc"
     heroTitleLine2 = ""
     custom404Message = "Sorry, the page you are looking for could not be found."
     footerText = ""
