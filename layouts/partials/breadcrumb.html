@@ -1,0 +1,35 @@
+{{/* SITE OVERRIDE of themes/mana/layouts/partials/breadcrumb.html.
+   The theme always inserted "Posts" into every breadcrumb once a posts section existed, which would make
+   /about/bylaws/ read "Home > Posts > ...". Here the middle crumb is the page's own parent section:
+   Posts for blog posts, About for /about/bylaws/, nothing for top-level pages. */}}
+{{ if and .IsPage (not .IsHome) }}
+{{ $s := newScratch }}
+{{ $s.Set "pos" 1 }}
+{{ $parent := "" }}
+{{ if eq .Section "posts" }}
+  {{ $parent = site.GetPage "/posts" }}
+{{ else }}
+  {{ with .Parent }}{{ if and (not .IsHome) .Title }}{{ $parent = . }}{{ end }}{{ end }}
+{{ end }}
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+  <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ "/" | relLangURL }}" itemprop="item"><span itemprop="name">{{ i18n "home" | default "Home" }}</span></a>
+      <meta itemprop="position" content="1" />
+      <span aria-hidden="true" class="breadcrumb-sep">›</span>
+    </li>
+    {{ with $parent }}
+    {{ $s.Add "pos" 1 }}
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ .RelPermalink }}" itemprop="item"><span itemprop="name">{{ if eq .Section "posts" }}{{ i18n "posts" | default "Posts" }}{{ else }}{{ .Title }}{{ end }}</span></a>
+      <meta itemprop="position" content="{{ $s.Get "pos" }}" />
+      <span aria-hidden="true" class="breadcrumb-sep">›</span>
+    </li>
+    {{ end }}
+    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span itemprop="name" class="breadcrumb-current">{{ .Title }}</span>
+      <meta itemprop="position" content="{{ add ($s.Get "pos") 1 }}" />
+    </li>
+  </ol>
+</nav>
+{{ end }}
