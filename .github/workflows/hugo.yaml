@@ -12,6 +12,10 @@ on:
   push:
     branches:
       - main
+  # Daily rebuild so posts with a future `date:` go live on their own.
+  # Cron is UTC and ignores daylight saving: 09:15 UTC = 3:15 AM CST / 4:15 AM CDT.
+  schedule:
+    - cron: "15 9 * * *"
   workflow_dispatch:
 permissions:
   contents: read
