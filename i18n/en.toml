@@ -1,0 +1,3 @@
+# Site overrides of the mana theme's labels. Posts are presented to visitors as "News".
+posts = "News"
+recentPosts = "Latest News"

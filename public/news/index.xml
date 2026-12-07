@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>News on Newton Amateur Radio Association | W0WML</title>
+    <link>http://localhost:1313/news/</link>
+    <description>Recent content in News on Newton Amateur Radio Association | W0WML</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/news/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Welcome to the New W0WML Website</title>
+      <link>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</guid>
+      <description>&lt;p&gt;This is a &lt;strong&gt;sample post&lt;/strong&gt; so you can see how News looks. It will not appear on the live site while &lt;code&gt;draft: true&lt;/code&gt; is set.&lt;/p&gt;&#xA;&lt;p&gt;To write a real one, run &lt;code&gt;hugo new posts/my-first-post.md&lt;/code&gt; (it starts as a draft), write your announcement below the front matter, then remove the &lt;code&gt;draft&lt;/code&gt; line to publish.&lt;/p&gt;&#xA;&lt;p&gt;Photos, tables and lists work the same way as on any other page:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Meeting reminders&lt;/li&gt;&#xA;&lt;li&gt;Field Day and event recaps&lt;/li&gt;&#xA;&lt;li&gt;Net schedule changes&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>

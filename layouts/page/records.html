@@ -1,0 +1,87 @@
+{{/* Meeting Records page. Builds year tables automatically from PDFs on disk; no editing needed to add a meeting.
+
+   Put files in:   static/minutes/<YEAR>/<MON>-<YEAR>.PDF       e.g. static/minutes/2027/JAN-2027.PDF
+                   static/treasurer/<YEAR>/<MON>-<YEAR>.PDF
+   MON is the 3-letter month (JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC); .PDF or .pdf both work.
+   Anything that does not match is ignored and reported as a warning in the `hugo` output. */}}
+{{ define "main" }}
+  {{- $monthCodes := slice "JAN" "FEB" "MAR" "APR" "MAY" "JUN" "JUL" "AUG" "SEP" "OCT" "NOV" "DEC" -}}
+  {{- $monthNames := slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" -}}
+  {{- $kinds := slice "minutes" "treasurer" -}}
+  {{- $found := newScratch -}}
+
+  {{- range $kind := $kinds -}}
+    {{- $root := printf "static/%s" $kind -}}
+    {{- if fileExists $root -}}
+      {{- range readDir $root -}}
+        {{- if .IsDir -}}
+          {{- $dirName := .Name -}}
+          {{- range readDir (printf "%s/%s" $root $dirName) -}}
+            {{- $name := .Name -}}
+            {{- with findRESubmatch `(?i)^([a-z]{3})-(\d{4})\.pdf$` $name 1 -}}
+              {{- $m := index . 0 -}}
+              {{- $mon := upper (index $m 1) -}}
+              {{- $year := index $m 2 -}}
+              {{- if in $monthCodes $mon -}}
+                {{- $found.Set (printf "%s|%s|%s" $year $mon $kind) (printf "/%s/%s/%s" $kind $dirName $name) -}}
+                {{- $found.Add "years" (slice $year) -}}
+              {{- else -}}
+                {{- warnf "records: ignoring static/%s/%s/%s (%q is not a month code like JAN)" $kind $dirName $name $mon -}}
+              {{- end -}}
+            {{- else -}}
+              {{- if not (hasPrefix $name ".") -}}
+                {{- warnf "records: ignoring static/%s/%s/%s (name must look like JAN-2027.PDF)" $kind $dirName $name -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $years := $found.Get "years" | default slice -}}
+  {{- $years = sort (uniq $years) "value" "desc" -}}
+
+  <div class="single-post-wrapper">
+    <article class="single-post records-page">
+      <header class="post-header">
+        {{ partial "breadcrumb.html" . }}
+        <h1 class="post-title-main">{{ .Title }}</h1>
+        {{ with .Description }}<p class="post-description-main">{{ . }}</p>{{ end }}
+      </header>
+
+      <div class="post-content-main records">
+        {{ with .Content }}{{ . }}{{ end }}
+
+        {{ if $years }}
+          {{ range $i, $y := $years }}
+            <details class="records-year"{{ if eq $i 0 }} open{{ end }}>
+              <summary>{{ $y }}</summary>
+              <table>
+                <thead>
+                  <tr><th scope="col">Month</th><th scope="col">Minutes</th><th scope="col">Treasurer's Report</th></tr>
+                </thead>
+                <tbody>
+                  {{ range $mi, $code := $monthCodes }}
+                    {{ $min := $found.Get (printf "%s|%s|minutes" $y $code) }}
+                    {{ $tre := $found.Get (printf "%s|%s|treasurer" $y $code) }}
+                    {{ $mname := index $monthNames $mi }}
+                    {{ if true }}
+                      <tr>
+                        <td class="records-month">{{ $mname }}</td>
+                        <td>{{ if $min }}<a class="records-link" href="{{ $min }}" target="_blank" rel="noopener" aria-label="{{ $mname }} {{ $y }} minutes (PDF)">View PDF</a>{{ else }}<span class="records-none">No notes available</span>{{ end }}</td>
+                        <td>{{ if $tre }}<a class="records-link" href="{{ $tre }}" target="_blank" rel="noopener" aria-label="{{ $mname }} {{ $y }} treasurer's report (PDF)">View PDF</a>{{ else }}<span class="records-none">No notes available</span>{{ end }}</td>
+                      </tr>
+                    {{ end }}
+                  {{ end }}
+                </tbody>
+              </table>
+            </details>
+          {{ end }}
+        {{ else }}
+          <p class="records-empty">Meeting records are being added. Please check back soon.</p>
+        {{ end }}
+      </div>
+    </article>
+  </div>
+{{ end }}

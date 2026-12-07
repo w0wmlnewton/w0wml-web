@@ -1,0 +1,44 @@
+{{/* Contact page: a plain HTML form that POSTs to FormSubmit (https://formsubmit.co). No JavaScript needed. */}}
+{{ define "main" }}
+  {{ $dest := site.Params.contact.formsubmit | default site.Params.social.email }}
+  <div class="single-post-wrapper">
+    <article class="single-post contact-page">
+      <header class="post-header">
+        {{ partial "breadcrumb.html" . }}
+        <h1 class="post-title-main">{{ .Title }}</h1>
+        {{ with .Description }}<p class="post-description-main">{{ . }}</p>{{ end }}
+      </header>
+
+      {{ with $dest }}
+        <form class="contact-form" action="https://formsubmit.co/{{ . }}" method="POST">
+          <div class="form-field">
+            <label for="cf-email">Email address</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" aria-describedby="cf-email-hint">
+            <p class="form-hint" id="cf-email-hint">We'll never share your email with anyone else.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="cf-subject">Subject</label>
+            <input type="text" id="cf-subject" name="subject" required>
+          </div>
+
+          <div class="form-field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="8" required></textarea>
+          </div>
+
+          {{/* Spam trap: invisible to people; if a bot fills it in, FormSubmit silently drops the message. */}}
+          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="W0WML website contact form">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="{{ "contact/thanks/" | absURL }}">
+          {{ if eq site.Params.contact.captcha false }}<input type="hidden" name="_captcha" value="false">{{ end }}
+
+          <button type="submit" class="btn-submit">Send message</button>
+        </form>
+      {{ else }}
+        <p>The contact form isn't configured yet. Set <code>params.social.email</code> or <code>params.contact.formsubmit</code> in <code>hugo.toml</code>.</p>
+      {{ end }}
+    </article>
+  </div>
+{{ end }}

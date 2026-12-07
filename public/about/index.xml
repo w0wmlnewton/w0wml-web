@@ -1,11 +1,26 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>About on Your Site Title</title>
+    <title>About on Newton Amateur Radio Association | W0WML</title>
     <link>http://localhost:1313/about/</link>
-    <description>Recent content in About on Your Site Title</description>
+    <description>Recent content in About on Newton Amateur Radio Association | W0WML</description>
     <generator>Hugo</generator>
     <language>en-US</language>
+    <lastBuildDate>Mon, 14 Sep 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/about/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Constitution and By-Laws</title>
+      <link>http://localhost:1313/about/bylaws/</link>
+      <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/about/bylaws/</guid>
+      <description>&lt;h2 id=&#34;preamble&#34;&gt;Preamble&lt;/h2&gt;&#xA;&lt;p&gt;Be it known that we, the members, do hereby associate ourselves as a body pursuant to securing for ourselves the pleasures and benefits of association of people interested in the art of amateur radio. To further the interest in the art, develop individual efficiency, and establish in the general community better relations and knowledge of radio communications, do hereby constitute the &amp;ldquo;Newton Amateur Radio Association Inc.&amp;rdquo;, and do enact this document as our governing law.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Meeting Records</title>
+      <link>http://localhost:1313/about/minutes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/about/minutes/</guid>
+      <description></description>
+    </item>
   </channel>
 </rss>

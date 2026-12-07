@@ -2,8 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/tags/club-news/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/tags/club-news/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/news/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/news/"/>
+  </url>
+  <url>
     <loc>http://localhost:1313/</loc>
-    
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link
@@ -12,14 +32,44 @@
                href="http://localhost:1313/"/>
   </url>
   <url>
-    <loc>http://localhost:1313/about/</loc>
-    
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/tags/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
+               href="http://localhost:1313/news/welcome-to-the-new-w0wml-website/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/about/</loc>
+    <lastmod>2026-09-14T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
                href="http://localhost:1313/about/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/about/bylaws/</loc>
+    <lastmod>2026-09-14T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/about/bylaws/"/>
   </url>
   <url>
     <loc>http://localhost:1313/categories/</loc>
@@ -32,14 +82,24 @@
                href="http://localhost:1313/categories/"/>
   </url>
   <url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>http://localhost:1313/contact/</loc>
     
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.5</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="http://localhost:1313/tags/"/>
+               href="http://localhost:1313/contact/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/about/minutes/</loc>
+    
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/about/minutes/"/>
   </url>
   
 </urlset>

@@ -12,6 +12,10 @@ defaultContentLanguage = "en"
 [pagination]
   pageSize = 5
 
+# Posts live in content/en/posts/ (the theme keys off that name) but are served from /news/
+[permalinks.page]
+  posts = "/news/:slug/"
+
 [markup]
   [markup.tableOfContents]
     startLevel = 1
@@ -53,6 +57,15 @@ defaultContentLanguage = "en"
     callsign = "W0WML"
     name = "Newton Amateur Radio Association"
     logo = "/images/logo.png"
+
+  # --- Contact form (layouts/contact/list.html) -------------------------------
+  # Submissions are emailed by FormSubmit (https://formsubmit.co). The FIRST time anyone submits the form,
+  # FormSubmit emails a confirmation link to the address below; click it once to activate the form.
+  # After that they send you a random alias. Put that alias in `formsubmit` so the real address
+  # never appears in the page source (spam bots scrape it). Defaults to params.social.email.
+  [params.contact]
+    # formsubmit = "paste-your-formsubmit-alias-here"
+    captcha = true   # FormSubmit's reCAPTCHA step. Set false to rely on the hidden honeypot field only.
 
   # Hero + About logos. `avatar.url` is also what Open Graph / Twitter cards use
   # as the default share image, so it must be an absolute URL (1200x630 card).
@@ -114,3 +127,13 @@ defaultContentLanguage = "en"
     name = "About"
     url = "about"
     weight = 20
+
+  [[languages.en.menus.main]]
+    name = "News"
+    pageRef = "/posts"
+    weight = 30
+
+  [[languages.en.menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 40

@@ -1,0 +1,30 @@
+{{/* {{< officers >}}  Renders officer cards from `officers:` in the front matter of the page it is used on
+     (see content/en/about/_index.md). */}}
+{{ $officers := .Page.Params.officers }}
+{{ with $officers }}
+<ul class="officer-grid">
+  {{ range . }}
+    {{ $o := . }}
+    <li class="officer-card">
+      <div class="officer-photo">
+        {{ with .photo }}
+          <img src="{{ . }}" alt="{{ $o.name }}, {{ $o.role }}" width="120" height="120" loading="lazy">
+        {{ else }}
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="38" r="18" fill="currentColor"></circle>
+            <path d="M14 100c0-22 16-36 36-36s36 14 36 36z" fill="currentColor"></path>
+          </svg>
+        {{ end }}
+      </div>
+      <div class="officer-info">
+        <div class="officer-role">{{ .role }}</div>
+        <h3 class="officer-name">{{ .name }}</h3>
+        <div class="officer-call">
+          <a href="https://www.qrz.com/db/{{ .callsign }}" target="_blank" rel="noopener" title="Look up {{ .callsign }} on QRZ.com">{{ .callsign }}</a>
+        </div>
+        {{ with .email }}<a class="officer-email" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>
+{{ end }}

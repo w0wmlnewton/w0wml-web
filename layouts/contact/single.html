@@ -1,0 +1,15 @@
+{{/* Contact "thank you" page (content/en/contact/thanks.md): FormSubmit redirects here after a message is sent. */}}
+{{ define "main" }}
+  <div class="single-post-wrapper">
+    <article class="single-post contact-page">
+      <header class="post-header">
+        {{ partial "breadcrumb.html" . }}
+        <h1 class="post-title-main">{{ .Title }}</h1>
+        {{ with .Description }}<p class="post-description-main">{{ . }}</p>{{ end }}
+      </header>
+      <div class="post-content-main">
+        <p><a href="{{ "/" | relLangURL }}">Back to the home page</a> &middot; <a href="{{ "/news/" | relLangURL }}">Read the latest news</a></p>
+      </div>
+    </article>
+  </div>
+{{ end }}
