@@ -45,7 +45,7 @@ defaultContentLanguage = "en"
 [params]
   enableIntegrity = false
   relatedPostsCount = 3
-  description = "Newton Amateur Radio Association. Connecting Amateur Radio Operators in Jasper and Poweshiek Counties!"
+  description = "All things amateur radio, for everyone in Jasper and Poweshiek Counties and beyond. New hams and the curious are always welcome!"
   author = "Newton Amateur Radio Association"
   heroTitleLine1 = "Newton Amateur Radio Association, Inc"
   heroTitleLine2 = ""
@@ -113,7 +113,7 @@ defaultContentLanguage = "en"
   title = "Newton Amateur Radio Association | W0WML"
 
   [languages.en.params]
-    description = "Newton Amateur Radio Association. Connecting Amateur Radio Operators in Jasper and Poweshiek Counties!"
+    description = "All things amateur radio, for everyone in Jasper and Poweshiek Counties and beyond. New hams and the curious are always welcome!"
     heroTitleLine1 = "Newton Amateur Radio Association, Inc"
     heroTitleLine2 = ""
     custom404Message = "Sorry, the page you are looking for could not be found."
