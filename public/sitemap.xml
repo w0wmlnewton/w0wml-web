@@ -192,6 +192,36 @@
                href="http://localhost:1313/news/welcome-to-the-new-w0wml-website/"/>
   </url>
   <url>
+    <loc>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</loc>
+    <lastmod>2026-11-08T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/news/after-meeting-project-tape-measure-yagis/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/tags/antennas/</loc>
+    <lastmod>2026-11-08T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/tags/antennas/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/tags/projects/</loc>
+    <lastmod>2026-11-08T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/tags/projects/"/>
+  </url>
+  <url>
     <loc>http://localhost:1313/about/</loc>
     <lastmod>2026-09-14T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>

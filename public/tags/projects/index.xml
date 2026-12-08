@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Projects on Newton Amateur Radio Association | W0WML</title>
+    <link>http://localhost:1313/tags/projects/</link>
+    <description>Recent content in Projects on Newton Amateur Radio Association | W0WML</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Sun, 08 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/projects/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>After-Meeting Project: Tape Measure Yagis</title>
+      <link>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</link>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</guid>
+      <description>&lt;p&gt;The meeting does not always end when the meeting ends. After November&amp;rsquo;s meeting, Brian, Jimmy, Jim, AJ, Ryan, and Calvin stayed behind and built Tape Measure Yagi antennas.&lt;/p&gt;&#xA;&lt;figure&gt;&lt;img src=&#34;http://localhost:1313/posts/images/IMG_3384.jpg&#34;&#xA;    alt=&#34;Club members building tape measure Yagi antennas&#34;&gt;&lt;figcaption&gt;&#xA;      &lt;p&gt;Members hard at work after the November meeting.&lt;/p&gt;&#xA;    &lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;h2 id=&#34;why-a-tape-measure-yagi&#34;&gt;Why a tape measure Yagi?&lt;/h2&gt;&#xA;&lt;p&gt;A Yagi is a directional antenna. Instead of sending your signal out in every direction, it focuses it where you point it, which helps you reach farther and hear weaker signals. The tape measure version is popular because it is cheap, light, and easy to build. The flexible metal tape makes the antenna elements, and the whole thing is simple enough to put together in an evening.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

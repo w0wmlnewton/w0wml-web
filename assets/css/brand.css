@@ -734,3 +734,19 @@ body,
     padding: 0.6rem 0.55rem;
   }
 }
+/* Images and captions inside posts */
+.post-content-main img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+}
+.post-content-main figure { margin: 1.5rem 0; }
+.post-content-main figure img { margin-bottom: 0.5rem; }
+.post-content-main figcaption {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
