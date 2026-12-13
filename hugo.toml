@@ -8,6 +8,8 @@
 baseURL = 'https://www.w0wml.org/'
 theme = "mana"
 defaultContentLanguage = "en"
+# Event times are written in club-local time; Hugo converts them using this zone (handles daylight saving).
+timeZone = "America/Chicago"
 
 [pagination]
   pageSize = 5
@@ -36,6 +38,18 @@ defaultContentLanguage = "en"
 
 [outputs]
   home = ["HTML", "JSON"]
+
+# Calendar files: /events/calendar.ics (subscribe feed) and one .ics per event page.
+[outputFormats.FeedICS]
+  mediaType = "text/calendar"
+  baseName = "calendar"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.EventICS]
+  mediaType = "text/calendar"
+  baseName = "event"
+  isPlainText = true
+  notAlternative = true
 
 [sitemap]
   changefreq = "weekly"
@@ -133,6 +147,11 @@ defaultContentLanguage = "en"
     name = "News"
     pageRef = "/posts"
     weight = 30
+
+  [[languages.en.menus.main]]
+    name = "Events"
+    pageRef = "/events"
+    weight = 35
 
   [[languages.en.menus.main]]
     name = "Contact"
