@@ -1,0 +1,87 @@
+{{/* Events page: month-grid calendar (assets/js/events.js) with a pop-out for each event, an "Upcoming" list that
+   works without JavaScript, and subscribe buttons. Events are the pages in content/en/events/ plus the recurring
+   meetings generated from data/meetings.yaml (content/en/events/_content.gotmpl). */}}
+{{ define "main" }}
+  {{ $evCss := resources.Get "css/events.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $evCss.RelPermalink }}">
+  {{- $events := slice -}}
+  {{- range .RegularPagesRecursive }}{{ $events = $events | append (partial "events/data.html" .) }}{{ end -}}
+  {{- $events = sort $events "startLocal" -}}
+
+  {{- $feed := "" -}}{{- with .OutputFormats.Get "FeedICS" }}{{ $feed = .Permalink }}{{ end -}}
+  {{- $webcal := replace $feed "https://" "webcal://" -}}
+  {{- $calName := "Newton Amateur Radio Association (W0WML)" -}}
+  {{- $googleSub := printf "https://calendar.google.com/calendar/r?cid=%s" (replace (urlquery $webcal) "+" "%20") -}}
+  {{- $outlookSub := printf "https://outlook.live.com/calendar/0/addfromweb?url=%s&name=%s" (replace (urlquery $feed) "+" "%20") (replace (urlquery $calName) "+" "%20") -}}
+
+  {{- $json := slice -}}
+  {{- range $events -}}
+    {{- $json = $json | append (dict
+      "id" .page.RelPermalink "title" .title "day" .day "start" .startLocal "end" .endLocal
+      "location" .location "address" .address "where" .where "category" .category
+      "cancelled" .cancelled "note" .note "url" .url "gcal" .gcal "outlook" .outlook "o365" .o365
+      "map" .map "ics" .ics "html" .page.Content) -}}
+  {{- end -}}
+
+  <div class="single-post-wrapper">
+    <article class="single-post events-page">
+      <header class="post-header">
+        {{ partial "breadcrumb.html" . }}
+        <h1 class="post-title-main">{{ .Title }}</h1>
+        {{ with .Description }}<p class="post-description-main">{{ . }}</p>{{ end }}
+      </header>
+
+      <div class="post-content-main events">
+        <section class="cal" aria-label="Event calendar" data-cal>
+          <div class="cal-bar">
+            <button type="button" class="cal-btn" data-cal-prev aria-label="Previous month">&lsaquo;</button>
+            <h2 class="cal-title" data-cal-title aria-live="polite"></h2>
+            <button type="button" class="cal-btn" data-cal-next aria-label="Next month">&rsaquo;</button>
+            <button type="button" class="cal-btn cal-today" data-cal-today>Today</button>
+          </div>
+          <div class="cal-grid" data-cal-grid role="grid"></div>
+          <noscript><p class="cal-nojs">The month view needs JavaScript. The upcoming events are listed below.</p></noscript>
+        </section>
+
+        <h2 id="upcoming">Upcoming events</h2>
+        <ul class="ev-list">
+          {{- $n := 0 -}}
+          {{- range $events -}}
+            {{- if and (ge .end now) (lt $n 10) -}}
+              {{- $n = add $n 1 -}}
+              <li class="ev-row{{ if .cancelled }} is-cancelled{{ end }}" data-end="{{ .endLocal }}">
+                <a href="{{ .url }}">
+                  <span class="ev-date" aria-hidden="true"><span class="ev-mon">{{ .start.Format "Jan" }}</span><span class="ev-day">{{ .start.Format "2" }}</span></span>
+                  <span class="ev-info">
+                    <span class="ev-title">{{ .title }}{{ if .cancelled }} <span class="ev-badge ev-badge-cancelled">Cancelled</span>{{ end }}</span>
+                    <span class="ev-meta">{{ .start.Format "Monday, January 2" }} &middot; {{ .start.Format "3:04 PM" }}{{ with .where }} &middot; {{ . }}{{ end }}</span>
+                    {{ with .note }}<span class="ev-note">{{ . }}</span>{{ end }}
+                  </span>
+                </a>
+              </li>
+            {{- end -}}
+          {{- end -}}
+          {{- if eq $n 0 }}<li class="ev-empty">No upcoming events are scheduled yet. Check back soon.</li>{{ end -}}
+        </ul>
+
+        <h2 id="subscribe">Add our calendar to yours</h2>
+        <p>Subscribe once and every club event, including new ones, shows up in your own calendar automatically.</p>
+        <p class="cal-actions">
+          <a class="cal-action" href="{{ $googleSub }}" target="_blank" rel="noopener">Google Calendar</a>
+          <a class="cal-action" href="{{ $outlookSub }}" target="_blank" rel="noopener">Outlook.com</a>
+          <a class="cal-action" href="{{ $webcal }}">Apple / other (webcal)</a>
+          <a class="cal-action" href="{{ $feed }}" download="w0wml-events.ics">Download .ics</a>
+        </p>
+        <p class="form-hint">Prefer a single event? Open it and use its own "Add to calendar" buttons.</p>
+      </div>
+    </article>
+  </div>
+
+  <dialog class="cal-dialog" data-cal-dialog aria-labelledby="cal-dialog-title">
+    <div class="cal-dialog-inner" data-cal-dialog-body></div>
+  </dialog>
+
+  <script type="application/json" id="events-data">{{ $json | jsonify | safeJS }}</script>
+  {{ $js := resources.Get "js/events.js" | resources.Minify | resources.Fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

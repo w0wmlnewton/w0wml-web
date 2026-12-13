@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Newton Amateur Radio Association//W0WML//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Field Day Planning Session (example)
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:events-example-field-day-planning@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270522T150000Z
+DTEND:20270522T170000Z
+SUMMARY:Field Day Planning Session (example)
+DESCRIPTION:This is a sample event. Delete this file or set draft to true.
+ \nBring your questions and ideas. We will plan antennas\, operating positio
+ ns\, and who is bringing what.\nhttp://localhost:1313/events/example-field-
+ day-planning/
+URL:http://localhost:1313/events/example-field-day-planning/
+LOCATION:Woodland Park Shelter House\, Newton\, IA
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,35 @@
+{{/* Generates the recurring monthly meeting as real event pages (one per month) from data/meetings.yaml,
+     so nobody has to create twelve files a year. */}}
+{{ $m := hugo.Data.meetings }}
+{{ $tz := "America/Chicago" }}
+{{ $exc := dict }}
+{{ range $m.exceptions }}{{ $exc = merge $exc (dict .date .) }}{{ end }}
+{{ $first := time.AsTime (printf "%s-01" $m.from) $tz }}
+{{ $until := now.AddDate 0 (int $m.months_ahead) 0 }}
+{{ range seq 0 119 }}
+  {{ $month := $first.AddDate 0 . 0 }}
+  {{ if le $month $until }}
+    {{ $delta := mod (add (sub (int $m.weekday) (int $month.Weekday)) 7) 7 }}
+    {{ $day := $month.AddDate 0 0 (add $delta (mul 7 (sub (int $m.nth) 1))) }}
+    {{ $key := $day.Format "2006-01-02" }}
+    {{ $e := index $exc $key | default dict }}
+    {{ $start := $e.start | default (printf "%sT%s" $key $m.time) }}
+    {{ $end := (time.AsTime (printf "%s:00" (substr $start 0 16)) $tz).Add (time.ParseDuration (printf "%dm" (int $m.duration_minutes))) }}
+    {{ $desc := $m.description }}
+    {{ with $e.note }}{{ $desc = printf "**%s**\n\n%s" . $m.description }}{{ end }}
+    {{ $.AddPage (dict
+        "path" (printf "meetings/%s" $key)
+        "title" $m.title
+        "content" (dict "mediaType" "text/markdown" "value" $desc)
+        "params" (dict
+          "start" $start
+          "end" ($end.Format "2006-01-02T15:04")
+          "location" ($e.location | default $m.location)
+          "address" ($e.address | default $m.address)
+          "category" "Meeting"
+          "status" ($e.status | default "")
+          "note" ($e.note | default "")
+          "recurring" true))
+    }}
+  {{ end }}
+{{ end }}

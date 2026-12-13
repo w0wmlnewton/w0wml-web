@@ -1,0 +1,3 @@
+{{- $evs := slice -}}
+{{- range .RegularPagesRecursive }}{{ $evs = $evs | append (partial "events/data.html" .) }}{{ end -}}
+{{- partial "events/ics-wrap.html" (dict "name" "Newton Amateur Radio Association (W0WML)" "events" $evs) -}}

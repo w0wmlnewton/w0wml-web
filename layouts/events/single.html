@@ -1,0 +1,40 @@
+{{/* Individual event page: when, where, details, and add-to-calendar buttons. */}}
+{{ define "main" }}
+  {{ $evCss := resources.Get "css/events.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $evCss.RelPermalink }}">
+  {{- $e := partial "events/data.html" . -}}
+  <div class="single-post-wrapper">
+    <article class="single-post events-page event-single">
+      <header class="post-header">
+        {{ partial "breadcrumb.html" . }}
+        <p class="ev-cat"><span class="ev-badge">{{ $e.category }}</span>{{ if $e.cancelled }} <span class="ev-badge ev-badge-cancelled">Cancelled</span>{{ end }}</p>
+        <h1 class="post-title-main">{{ .Title }}</h1>
+      </header>
+
+      <div class="post-content-main events">
+        {{ with $e.note }}<p class="ev-banner" role="note">{{ . }}</p>{{ end }}
+
+        <dl class="ev-facts">
+          <dt>When</dt>
+          <dd>{{ $e.start.Format "Monday, January 2, 2006" }}<br>{{ $e.start.Format "3:04 PM" }} &ndash; {{ $e.end.Format "3:04 PM" }} Central</dd>
+          {{ if $e.where }}
+          <dt>Where</dt>
+          <dd>{{ with $e.location }}{{ . }}{{ end }}{{ with $e.address }}{{ if $e.location }}<br>{{ end }}{{ . }}{{ end }}
+            {{ with $e.map }}<br><a href="{{ . }}" target="_blank" rel="noopener">Open in Maps</a>{{ end }}</dd>
+          {{ end }}
+        </dl>
+
+        {{ .Content }}
+
+        <h2>Add to calendar</h2>
+        <p class="cal-actions">
+          <a class="cal-action" href="{{ $e.gcal }}" target="_blank" rel="noopener">Google Calendar</a>
+          <a class="cal-action" href="{{ $e.outlook }}" target="_blank" rel="noopener">Outlook.com</a>
+          <a class="cal-action" href="{{ $e.o365 }}" target="_blank" rel="noopener">Microsoft 365</a>
+          {{ with $e.ics }}<a class="cal-action" href="{{ . }}" download>Apple / .ics file</a>{{ end }}
+        </p>
+        <p><a href="{{ (site.GetPage "/events").RelPermalink }}">&larr; Back to the calendar</a></p>
+      </div>
+    </article>
+  </div>
+{{ end }}

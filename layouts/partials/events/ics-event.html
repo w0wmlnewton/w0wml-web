@@ -1,0 +1,17 @@
+{{/* Returns the VEVENT lines (a slice of strings) for one normalized event dict (see events/data.html). */}}
+{{- $e := . -}}
+{{- $esc := slice -}}
+{{- $summary := $e.title -}}
+{{- $desc := strings.TrimSpace (printf "%s\n%s\n%s" $e.note $e.summary $e.permalink) -}}
+{{- $lines := slice "BEGIN:VEVENT"
+  (printf "UID:%s" $e.uid)
+  (printf "DTSTAMP:%s" (now.UTC.Format "20060102T150405Z"))
+  (printf "DTSTART:%s" ($e.start.UTC.Format "20060102T150405Z"))
+  (printf "DTEND:%s" ($e.end.UTC.Format "20060102T150405Z"))
+  (printf "SUMMARY:%s" (partial "events/ics-escape.html" $summary))
+  (printf "DESCRIPTION:%s" (partial "events/ics-escape.html" $desc))
+  (printf "URL:%s" $e.permalink) -}}
+{{- if $e.where }}{{ $lines = $lines | append (printf "LOCATION:%s" (partial "events/ics-escape.html" $e.where)) }}{{ end -}}
+{{- if $e.cancelled }}{{ $lines = $lines | append "STATUS:CANCELLED" }}{{ else }}{{ $lines = $lines | append "STATUS:CONFIRMED" }}{{ end -}}
+{{- $lines = $lines | append "END:VEVENT" -}}
+{{- return $lines -}}

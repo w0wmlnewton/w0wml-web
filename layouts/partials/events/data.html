@@ -1,0 +1,54 @@
+{{/* Normalizes one event page into a dict that every events template uses.
+     Usage: {{ $e := partial "events/data.html" . }}   (input: an event page) */}}
+{{- $p := . -}}
+{{- $tz := "America/Chicago" -}}
+{{- $raw := printf "%v" $p.Params.start -}}
+{{- if eq (len $raw) 10 }}{{ $raw = printf "%sT00:00" $raw }}{{ end -}}
+{{- $start := time.AsTime (printf "%s:00" (substr $raw 0 16)) $tz -}}
+{{- $end := $start.Add (time.ParseDuration "2h") -}}
+{{- with $p.Params.end -}}
+  {{- $endRaw := printf "%v" . -}}
+  {{- $end = time.AsTime (printf "%s:00" (substr $endRaw 0 16)) $tz -}}
+{{- end -}}
+{{- $status := lower (printf "%v" ($p.Params.status | default "")) -}}
+{{- $where := delimit (slice ($p.Params.location | default "") ($p.Params.address | default "") | complement (slice "")) ", " -}}
+{{- $summary := $p.Params.summary | default ($p.Plain | replaceRE `\s+` " " | truncate 240 | strings.TrimSpace) -}}
+{{- $q := dict "text" $p.Title "loc" $where "body" (strings.TrimSpace (printf "%s\n%s" $summary $p.Permalink)) -}}
+{{- $enc := dict -}}
+{{- range $k, $v := $q }}{{ $enc = merge $enc (dict $k (replace (urlquery $v) "+" "%20")) }}{{ end -}}
+{{- $gs := $start.UTC.Format "20060102T150405Z" -}}
+{{- $ge := $end.UTC.Format "20060102T150405Z" -}}
+{{- $gcal := printf "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%s&dates=%s/%s&details=%s&location=%s&ctz=%s" $enc.text $gs $ge $enc.body $enc.loc (urlquery $tz) -}}
+{{- $os := $start.UTC.Format "2006-01-02T15:04:05Z" -}}
+{{- $oe := $end.UTC.Format "2006-01-02T15:04:05Z" -}}
+{{- $outlook := printf "https://outlook.live.com/calendar/0/deeplink/compose?path=%%2Fcalendar%%2Faction%%2Fcompose&rootPath=%%2Fcalendar%%2Fview%%2Fmonth&subject=%s&startdt=%s&enddt=%s&location=%s&body=%s" $enc.text $os $oe $enc.loc $enc.body -}}
+{{- $o365 := replace $outlook "outlook.live.com" "outlook.office.com" -}}
+{{- $map := "" -}}
+{{- with $p.Params.address }}{{ $map = printf "https://www.google.com/maps/search/?api=1&query=%s" (replace (urlquery (printf "%s %s" ($p.Params.location | default "") .)) "+" "%20") }}{{ end -}}
+{{- $ics := "" -}}
+{{- with $p.OutputFormats.Get "EventICS" }}{{ $ics = .RelPermalink }}{{ end -}}
+{{- return (dict
+  "page" $p
+  "title" $p.Title
+  "start" $start
+  "end" $end
+  "startLocal" ($start.Format "2006-01-02T15:04")
+  "endLocal" ($end.Format "2006-01-02T15:04")
+  "day" ($start.Format "2006-01-02")
+  "location" ($p.Params.location | default "")
+  "address" ($p.Params.address | default "")
+  "where" $where
+  "category" ($p.Params.category | default "Other")
+  "status" $status
+  "cancelled" (eq $status "cancelled")
+  "note" ($p.Params.note | default "")
+  "url" $p.RelPermalink
+  "permalink" $p.Permalink
+  "gcal" $gcal
+  "outlook" $outlook
+  "o365" $o365
+  "map" $map
+  "ics" $ics
+  "summary" $summary
+  "uid" (printf "%s@w0wml.org" (replace (strings.Trim $p.RelPermalink "/") "/" "-"))
+) -}}

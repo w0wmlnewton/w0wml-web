@@ -1,0 +1,2 @@
+{{- $e := partial "events/data.html" . -}}
+{{- partial "events/ics-wrap.html" (dict "name" .Title "events" (slice $e)) -}}

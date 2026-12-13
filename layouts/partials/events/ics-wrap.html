@@ -1,0 +1,8 @@
+{{/* Input: a dict with "name" (calendar name) and "events" (a slice of normalized event dicts).
+     Returns the full .ics text with CRLF line endings and 75-character line folding. */}}
+{{- $lines := slice "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//Newton Amateur Radio Association//W0WML//EN" "CALSCALE:GREGORIAN" "METHOD:PUBLISH" (printf "X-WR-CALNAME:%s" .name) "X-WR-TIMEZONE:America/Chicago" -}}
+{{- range .events }}{{ $lines = $lines | append (partial "events/ics-event.html" .) }}{{ end -}}
+{{- $lines = $lines | append "END:VCALENDAR" -}}
+{{- $out := slice -}}
+{{- range $lines }}{{ $out = $out | append (replaceRE `(.{74})(.)` "${1}\r\n ${2}" . ) }}{{ end -}}
+{{- return (printf "%s\r\n" (delimit $out "\r\n")) -}}

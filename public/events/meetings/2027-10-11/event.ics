@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Newton Amateur Radio Association//W0WML//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Monthly Club Meeting
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:events-meetings-2027-10-11@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20271011T233000Z
+DTEND:20271012T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-10-11/
+URL:http://localhost:1313/events/meetings/2027-10-11/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

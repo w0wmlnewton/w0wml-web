@@ -1,0 +1,288 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Newton Amateur Radio Association//W0WML//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Newton Amateur Radio Association (W0WML)
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:events-example-field-day-planning@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270522T150000Z
+DTEND:20270522T170000Z
+SUMMARY:Field Day Planning Session (example)
+DESCRIPTION:This is a sample event. Delete this file or set draft to true.
+ \nBring your questions and ideas. We will plan antennas\, operating positio
+ ns\, and who is bringing what.\nhttp://localhost:1313/events/example-field-
+ day-planning/
+URL:http://localhost:1313/events/example-field-day-planning/
+LOCATION:Woodland Park Shelter House\, Newton\, IA
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2026-12-14@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20261215T003000Z
+DTEND:20261215T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2026-12-14/
+URL:http://localhost:1313/events/meetings/2026-12-14/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-01-11@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270112T003000Z
+DTEND:20270112T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-01-11/
+URL:http://localhost:1313/events/meetings/2027-01-11/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-02-08@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270209T003000Z
+DTEND:20270209T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-02-08/
+URL:http://localhost:1313/events/meetings/2027-02-08/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-03-08@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270309T003000Z
+DTEND:20270309T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-03-08/
+URL:http://localhost:1313/events/meetings/2027-03-08/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-04-12@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270412T233000Z
+DTEND:20270413T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-04-12/
+URL:http://localhost:1313/events/meetings/2027-04-12/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-05-10@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270510T233000Z
+DTEND:20270511T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-05-10/
+URL:http://localhost:1313/events/meetings/2027-05-10/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-06-14@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270614T233000Z
+DTEND:20270615T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-06-14/
+URL:http://localhost:1313/events/meetings/2027-06-14/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-07-12@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270712T233000Z
+DTEND:20270713T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-07-12/
+URL:http://localhost:1313/events/meetings/2027-07-12/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-08-09@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270809T233000Z
+DTEND:20270810T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-08-09/
+URL:http://localhost:1313/events/meetings/2027-08-09/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-09-13@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20270913T233000Z
+DTEND:20270914T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-09-13/
+URL:http://localhost:1313/events/meetings/2027-09-13/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-10-11@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20271011T233000Z
+DTEND:20271012T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-10-11/
+URL:http://localhost:1313/events/meetings/2027-10-11/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-11-08@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20271109T003000Z
+DTEND:20271109T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-11-08/
+URL:http://localhost:1313/events/meetings/2027-11-08/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2027-12-13@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20271214T003000Z
+DTEND:20271214T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2027-12-13/
+URL:http://localhost:1313/events/meetings/2027-12-13/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2028-01-10@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20280111T003000Z
+DTEND:20280111T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2028-01-10/
+URL:http://localhost:1313/events/meetings/2028-01-10/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2028-02-14@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20280215T003000Z
+DTEND:20280215T023000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2028-02-14/
+URL:http://localhost:1313/events/meetings/2028-02-14/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2028-03-13@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20280313T233000Z
+DTEND:20280314T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2028-03-13/
+URL:http://localhost:1313/events/meetings/2028-03-13/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2028-04-10@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20280410T233000Z
+DTEND:20280411T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2028-04-10/
+URL:http://localhost:1313/events/meetings/2028-04-10/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2028-05-08@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20280508T233000Z
+DTEND:20280509T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2028-05-08/
+URL:http://localhost:1313/events/meetings/2028-05-08/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:events-meetings-2028-06-12@w0wml.org
+DTSTAMP:20261213T191117Z
+DTSTART:20280612T233000Z
+DTEND:20280613T013000Z
+SUMMARY:Monthly Club Meeting
+DESCRIPTION:Our regular monthly meeting. Everyone is welcome\, licensed or
+  not\, and you are welcome to bring a friend. Agenda and updates are posted
+  in the News section ahead of each meeting.\nhttp://localhost:1313/events/m
+ eetings/2028-06-12/
+URL:http://localhost:1313/events/meetings/2028-06-12/
+LOCATION:Salvation Army Loan Closet\, 424 S 2nd Ave E\, Newton\, IA 50208
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

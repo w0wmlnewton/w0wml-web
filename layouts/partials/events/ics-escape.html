@@ -1,0 +1,7 @@
+{{/* Escapes text for an iCalendar property value. */}}
+{{- $s := . -}}
+{{- $s = replace $s `\` `\\` -}}
+{{- $s = replace $s `;` `\;` -}}
+{{- $s = replace $s `,` `\,` -}}
+{{- $s = replaceRE `\r?\n` `\n` $s -}}
+{{- return $s -}}
