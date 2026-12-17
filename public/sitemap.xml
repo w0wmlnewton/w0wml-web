@@ -163,13 +163,33 @@
   </url>
   <url>
     <loc>http://localhost:1313/tags/club-news/</loc>
-    <lastmod>2026-12-07T00:00:00-06:00</lastmod>
+    <lastmod>2026-12-16T00:00:00-06:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link
                rel="alternate"
                hreflang="en"
                href="http://localhost:1313/tags/club-news/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/tags/gmrs/</loc>
+    <lastmod>2026-12-16T00:00:00-06:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/tags/gmrs/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/news/gmrs-is-growing-and-everyone-is-welcome/</loc>
+    <lastmod>2026-12-16T00:00:00-06:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/news/gmrs-is-growing-and-everyone-is-welcome/"/>
   </url>
   <url>
     <loc>http://localhost:1313/news/december-meeting-date-and-time/</loc>
@@ -480,6 +500,16 @@
                rel="alternate"
                hreflang="en"
                href="http://localhost:1313/events/meetings/2028-06-12/"/>
+  </url>
+  <url>
+    <loc>http://localhost:1313/events/2026-winter-field-day/</loc>
+    
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="http://localhost:1313/events/2026-winter-field-day/"/>
   </url>
   
 </urlset>
