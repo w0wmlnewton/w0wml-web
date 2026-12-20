@@ -7,7 +7,33 @@
 
   var events = JSON.parse(dataEl.textContent || "[]");
   var byDay = {};
-  events.forEach(function (e) { (byDay[e.day] = byDay[e.day] || []).push(e); });
+  function add(e) { (byDay[e.day] = byDay[e.day] || []).push(e); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function key(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+  // Weekly series are stored once; expand them into one entry per date (two years ahead of today, or until the end date).
+  var horizon = new Date(); horizon.setFullYear(horizon.getFullYear() + 2);
+  events.forEach(function (e) {
+    if (!e.repeat) { add(e); return; }
+    var p = e.day.split("-");
+    var y = +p[0], m = +p[1] - 1, d0 = +p[2];
+    var wd = new Date(y, m, d0).getDay();
+    var last = e.until ? e.until : key(horizon);
+    var skip = e.skip || [];
+    var step = e.interval || 1;
+    for (var i = 0; i < 600; i++) {
+      var d;
+      if (e.freq === "monthly") {
+        var first = new Date(y, m + i * step, 1);
+        d = new Date(first.getFullYear(), first.getMonth(), 1 + ((wd - first.getDay() + 7) % 7) + 7 * ((e.nth || 1) - 1));
+      } else {
+        d = new Date(y, m, d0 + i * 7 * step);
+      }
+      var k = key(d);
+      if (k > last) break;
+      if (skip.indexOf(k) === -1) add(Object.assign({}, e, { day: k, start: k + e.start.slice(10), end: k + e.end.slice(10) }));
+    }
+  });
 
   var grid = root.querySelector("[data-cal-grid]");
   var titleEl = root.querySelector("[data-cal-title]");
@@ -16,7 +42,6 @@
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
   function todayStr() {
     try { return new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); }
@@ -51,7 +76,7 @@
       if (list.length) {
         html += '<span class="cal-chips">';
         list.slice(0, 3).forEach(function (e) {
-          html += '<button type="button" class="cal-chip cat-' + esc(e.category.toLowerCase()) + (e.cancelled ? " is-cancelled" : "") +
+          html += '<button type="button" class="cal-chip cat-' + esc(e.category.toLowerCase()) + (e.cancelled ? " is-cancelled" : "") + (e.repeat ? " is-repeat" : "") +
                   '" data-id="' + esc(e.id) + '"><span class="cal-chip-time">' + time12(e.start).replace(":00", "").replace(" ", "").toLowerCase() +
                   "</span> " + esc(e.title) + "</button>";
         });
@@ -64,15 +89,15 @@
     grid.innerHTML = html;
   }
 
-  function find(id) { return events.filter(function (e) { return e.id === id; })[0]; }
+  function find(id, day) { return (byDay[day] || []).filter(function (e) { return e.id === id; })[0]; }
 
   function detail(e, backDay) {
-    var when = longDate(e.day) + "<br>" + time12(e.start) + " &ndash; " + time12(e.end) + " Central";
+    var when = (e.repeat ? esc(e.recur) + "<br>" : "") + longDate(e.day) + "<br>" + time12(e.start) + " &ndash; " + time12(e.end) + " Central";
     var where = e.where ? "<dt>Where</dt><dd>" + esc(e.location) + (e.location && e.address ? "<br>" : "") + esc(e.address) +
       (e.map ? '<br><a href="' + esc(e.map) + '" target="_blank" rel="noopener">Open in Maps</a>' : "") + "</dd>" : "";
     body.innerHTML =
       (backDay ? '<button type="button" class="cal-back" data-back="' + backDay + '">&larr; All events that day</button>' : "") +
-      '<p class="ev-cat"><span class="ev-badge">' + esc(e.category) + "</span>" + (e.cancelled ? ' <span class="ev-badge ev-badge-cancelled">Cancelled</span>' : "") + "</p>" +
+      '<p class="ev-cat"><span class="ev-badge">' + esc(e.category) + "</span>" + (e.repeat ? ' <span class="ev-badge">' + esc(e.badge) + "</span>" : "") + (e.cancelled ? ' <span class="ev-badge ev-badge-cancelled">Cancelled</span>' : "") + "</p>" +
       '<h2 id="cal-dialog-title">' + esc(e.title) + "</h2>" +
       (e.note ? '<p class="ev-banner" role="note">' + esc(e.note) + "</p>" : "") +
       '<dl class="ev-facts"><dt>When</dt><dd>' + when + "</dd>" + where + "</dl>" +
@@ -99,7 +124,7 @@
 
   grid.addEventListener("click", function (ev) {
     var chip = ev.target.closest(".cal-chip");
-    if (chip) { detail(find(chip.getAttribute("data-id"))); open(); return; }
+    if (chip) { detail(find(chip.getAttribute("data-id"), chip.closest(".cal-cell").getAttribute("data-day"))); open(); return; }
     var cell = ev.target.closest(".cal-cell.has-events");
     if (!cell) return;
     var list = byDay[cell.getAttribute("data-day")];
@@ -111,7 +136,7 @@
     var back = ev.target.closest("[data-back]");
     if (back) { dayList(back.getAttribute("data-back")); return; }
     var pick = ev.target.closest(".cal-daylist button");
-    if (pick) detail(find(pick.getAttribute("data-id")), pick.getAttribute("data-from"));
+    if (pick) detail(find(pick.getAttribute("data-id"), pick.getAttribute("data-from")), pick.getAttribute("data-from"));
   });
 
   function go(delta) { var d = new Date(cur.y, cur.m + delta, 1); cur = { y: d.getFullYear(), m: d.getMonth() }; render(); }

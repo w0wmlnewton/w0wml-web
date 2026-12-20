@@ -1,6 +1,6 @@
 {{/* Input: a dict with "name" (calendar name) and "events" (a slice of normalized event dicts).
      Returns the full .ics text with CRLF line endings and 75-character line folding. */}}
-{{- $lines := slice "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//Newton Amateur Radio Association//W0WML//EN" "CALSCALE:GREGORIAN" "METHOD:PUBLISH" (printf "X-WR-CALNAME:%s" .name) "X-WR-TIMEZONE:America/Chicago" -}}
+{{- $lines := slice "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//Newton Amateur Radio Association//W0WML//EN" "CALSCALE:GREGORIAN" "METHOD:PUBLISH" (printf "X-WR-CALNAME:%s" .name) "X-WR-TIMEZONE:America/Chicago" "BEGIN:VTIMEZONE" "TZID:America/Chicago" "BEGIN:DAYLIGHT" "TZOFFSETFROM:-0600" "TZOFFSETTO:-0500" "TZNAME:CDT" "DTSTART:19700308T020000" "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU" "END:DAYLIGHT" "BEGIN:STANDARD" "TZOFFSETFROM:-0500" "TZOFFSETTO:-0600" "TZNAME:CST" "DTSTART:19701101T020000" "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU" "END:STANDARD" "END:VTIMEZONE" -}}
 {{- range .events }}{{ $lines = $lines | append (partial "events/ics-event.html" .) }}{{ end -}}
 {{- $lines = $lines | append "END:VCALENDAR" -}}
 {{- $out := slice -}}

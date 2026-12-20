@@ -20,7 +20,8 @@
       "id" .page.RelPermalink "title" .title "day" .day "start" .startLocal "end" .endLocal
       "location" .location "address" .address "where" .where "category" .category
       "cancelled" .cancelled "note" .note "url" .url "gcal" .gcal "outlook" .outlook "o365" .o365
-      "map" .map "ics" .ics "html" .page.Content) -}}
+      "map" .map "ics" .ics "html" .page.Content
+      "repeat" .repeat "freq" .freq "nth" .nth "badge" .badge "interval" .interval "until" .until "skip" .skip "recur" .recur) -}}
   {{- end -}}
 
   <div class="single-post-wrapper">
@@ -46,15 +47,18 @@
         <h2 id="upcoming">Upcoming events</h2>
         <ul class="ev-list">
           {{- $n := 0 -}}
-          {{- range $events -}}
-            {{- if and (ge .end now) (lt $n 10) -}}
+          {{- $up := slice -}}
+          {{- range $events }}{{ if .hasNext }}{{ $up = $up | append . }}{{ end }}{{ end -}}
+          {{- $up = sort $up "nextLocal" -}}
+          {{- range $up -}}
+            {{- if lt $n 10 -}}
               {{- $n = add $n 1 -}}
-              <li class="ev-row{{ if .cancelled }} is-cancelled{{ end }}" data-end="{{ .endLocal }}">
+              <li class="ev-row{{ if .cancelled }} is-cancelled{{ end }}" data-end="{{ .nextEnd.Format "2006-01-02T15:04" }}">
                 <a href="{{ .url }}">
-                  <span class="ev-date" aria-hidden="true"><span class="ev-mon">{{ .start.Format "Jan" }}</span><span class="ev-day">{{ .start.Format "2" }}</span></span>
+                  <span class="ev-date" aria-hidden="true"><span class="ev-mon">{{ .nextStart.Format "Jan" }}</span><span class="ev-day">{{ .nextStart.Format "2" }}</span></span>
                   <span class="ev-info">
-                    <span class="ev-title">{{ .title }}{{ if .cancelled }} <span class="ev-badge ev-badge-cancelled">Cancelled</span>{{ end }}</span>
-                    <span class="ev-meta">{{ .start.Format "Monday, January 2" }} &middot; {{ .start.Format "3:04 PM" }}{{ with .where }} &middot; {{ . }}{{ end }}</span>
+                    <span class="ev-title">{{ .title }}{{ if .cancelled }} <span class="ev-badge ev-badge-cancelled">Cancelled</span>{{ end }}{{ if .repeat }} <span class="ev-badge">{{ .badge }}</span>{{ end }}</span>
+                    <span class="ev-meta">{{ if .repeat }}{{ .recur }} &middot; {{ .start.Format "3:04 PM" }} &middot; next: {{ .nextStart.Format "Jan 2" }}{{ else }}{{ .start.Format "Monday, January 2" }} &middot; {{ .start.Format "3:04 PM" }}{{ end }}{{ with .where }} &middot; {{ . }}{{ end }}</span>
                     {{ with .note }}<span class="ev-note">{{ . }}</span>{{ end }}
                   </span>
                 </a>

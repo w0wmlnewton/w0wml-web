@@ -144,3 +144,4 @@
 .events a:not(.cal-action):not(.ev-row a):hover { color: var(--accent-hover); }
 .post-content-main .cal-action { text-decoration: none; font-weight: 600; color: var(--text-primary); }
 .post-content-main .cal-action:hover { color: var(--accent-primary); }
+.cal-chip.is-repeat::after { content: " \21BB"; color: var(--text-muted); }

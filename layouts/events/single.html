@@ -7,7 +7,7 @@
     <article class="single-post events-page event-single">
       <header class="post-header">
         {{ partial "breadcrumb.html" . }}
-        <p class="ev-cat"><span class="ev-badge">{{ $e.category }}</span>{{ if $e.cancelled }} <span class="ev-badge ev-badge-cancelled">Cancelled</span>{{ end }}</p>
+        <p class="ev-cat"><span class="ev-badge">{{ $e.category }}</span>{{ if $e.repeat }} <span class="ev-badge">{{ $e.badge }}</span>{{ end }}{{ if $e.cancelled }} <span class="ev-badge ev-badge-cancelled">Cancelled</span>{{ end }}</p>
         <h1 class="post-title-main">{{ .Title }}</h1>
       </header>
 
@@ -16,7 +16,14 @@
 
         <dl class="ev-facts">
           <dt>When</dt>
+          {{ if $e.repeat }}
+          <dd>{{ $e.recur }}<br>{{ $e.start.Format "3:04 PM" }} &ndash; {{ $e.end.Format "3:04 PM" }} Central
+            {{ if $e.hasNext }}<br>Next: {{ $e.nextStart.Format "Monday, January 2, 2006" }}{{ end }}
+            {{ with $e.until }}<br>Through {{ time.AsTime . | time.Format "January 2, 2006" }}{{ end }}
+            {{ with $e.skip }}<br>Skipped: {{ range $i, $d := . }}{{ if $i }}, {{ end }}{{ time.AsTime $d | time.Format "January 2" }}{{ end }}{{ end }}</dd>
+          {{ else }}
           <dd>{{ $e.start.Format "Monday, January 2, 2006" }}<br>{{ $e.start.Format "3:04 PM" }} &ndash; {{ $e.end.Format "3:04 PM" }} Central</dd>
+          {{ end }}
           {{ if $e.where }}
           <dt>Where</dt>
           <dd>{{ with $e.location }}{{ . }}{{ end }}{{ with $e.address }}{{ if $e.location }}<br>{{ end }}{{ . }}{{ end }}
@@ -33,6 +40,7 @@
           <a class="cal-action" href="{{ $e.o365 }}" target="_blank" rel="noopener">Microsoft 365</a>
           {{ with $e.ics }}<a class="cal-action" href="{{ . }}" download>Apple / .ics file</a>{{ end }}
         </p>
+        {{ if $e.repeat }}<p class="form-hint">Google Calendar adds the whole series. Outlook.com and Microsoft 365 add the first date only, so for the whole series use the Apple / .ics file, or subscribe to the club calendar on the Events page.</p>{{ end }}
         <p><a href="{{ (site.GetPage "/events").RelPermalink }}">&larr; Back to the calendar</a></p>
       </div>
     </article>

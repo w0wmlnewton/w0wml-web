@@ -6,11 +6,18 @@
 {{- $lines := slice "BEGIN:VEVENT"
   (printf "UID:%s" $e.uid)
   (printf "DTSTAMP:%s" (now.UTC.Format "20060102T150405Z"))
-  (printf "DTSTART:%s" ($e.start.UTC.Format "20060102T150405Z"))
-  (printf "DTEND:%s" ($e.end.UTC.Format "20060102T150405Z"))
+  (printf "DTSTART;TZID=America/Chicago:%s" ($e.start.Format "20060102T150405"))
+  (printf "DTEND;TZID=America/Chicago:%s" ($e.end.Format "20060102T150405"))
   (printf "SUMMARY:%s" (partial "events/ics-escape.html" $summary))
   (printf "DESCRIPTION:%s" (partial "events/ics-escape.html" $desc))
   (printf "URL:%s" $e.permalink) -}}
+{{- if $e.repeat -}}
+  {{- $rule := printf "RRULE:FREQ=WEEKLY;INTERVAL=%d" $e.interval -}}
+  {{- if eq $e.freq "monthly" }}{{ $rule = printf "RRULE:FREQ=MONTHLY;INTERVAL=%d;BYDAY=%d%s" $e.interval $e.nth $e.byday }}{{ end -}}
+  {{- if $e.untilTime }}{{ $rule = printf "%s;UNTIL=%s" $rule ($e.untilTime.UTC.Format "20060102T150405Z") }}{{ end -}}
+  {{- $lines = $lines | append $rule -}}
+  {{- range $e.skip }}{{ $lines = $lines | append (printf "EXDATE;TZID=America/Chicago:%sT%s" (replace . "-" "") ($e.start.Format "150405")) }}{{ end -}}
+{{- end -}}
 {{- if $e.where }}{{ $lines = $lines | append (printf "LOCATION:%s" (partial "events/ics-escape.html" $e.where)) }}{{ end -}}
 {{- if $e.cancelled }}{{ $lines = $lines | append "STATUS:CANCELLED" }}{{ else }}{{ $lines = $lines | append "STATUS:CONFIRMED" }}{{ end -}}
 {{- $lines = $lines | append "END:VEVENT" -}}

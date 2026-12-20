@@ -10,15 +10,64 @@
   {{- $endRaw := printf "%v" . -}}
   {{- $end = time.AsTime (printf "%s:00" (substr $endRaw 0 16)) $tz -}}
 {{- end -}}
+{{- $freq := lower (printf "%v" ($p.Params.repeat | default "")) -}}
+{{- $repeat := or (eq $freq "weekly") (eq $freq "monthly") -}}
+{{- $interval := int ($p.Params.interval | default 1) -}}
+{{- $untilStr := substr (printf "%v" ($p.Params.until | default "")) 0 10 -}}
+{{- $untilTime := "" -}}
+{{- if $untilStr }}{{ $untilTime = time.AsTime (printf "%sT23:59:59" $untilStr) $tz }}{{ end -}}
+{{- $skip := slice -}}
+{{- range ($p.Params.skip | default slice) }}{{ $skip = $skip | append (substr (printf "%v" .) 0 10) }}{{ end -}}
+{{- $dur := $end.Sub $start -}}
+{{- $nth := add (div (sub $start.Day 1) 7) 1 -}}
+{{- $nextStart := $start -}}
+{{- $hasNext := ge $end now -}}
+{{- if $repeat -}}
+  {{- $hasNext = false -}}
+  {{- range seq 0 520 -}}
+    {{- if not $hasNext -}}
+      {{- $cand := "" -}}
+      {{- if eq $freq "weekly" -}}
+        {{- $cand = $start.AddDate 0 0 (mul (mul 7 $interval) .) -}}
+      {{- else -}}
+        {{- $first := (time.AsTime (printf "%s-01T00:00:00" ($start.Format "2006-01")) $tz).AddDate 0 (mul $interval .) 0 -}}
+        {{- $delta := mod (add (sub (int $start.Weekday) (int $first.Weekday)) 7) 7 -}}
+        {{- $dayOf := $first.AddDate 0 0 (add $delta (mul 7 (sub $nth 1))) -}}
+        {{- $cand = time.AsTime (printf "%sT%s" ($dayOf.Format "2006-01-02") ($start.Format "15:04:05")) $tz -}}
+      {{- end -}}
+      {{- if and (ge ($cand.Add $dur) now) (not (in $skip ($cand.Format "2006-01-02"))) (or (not $untilTime) (le $cand $untilTime)) -}}
+        {{- $nextStart = $cand -}}{{- $hasNext = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $recur := "" -}}
+{{- $badge := "" -}}
+{{- if $repeat -}}
+  {{- $day := $start.Format "Monday" -}}
+  {{- if eq $freq "weekly" -}}
+    {{- $badge = "Weekly" -}}
+    {{- if eq $interval 1 }}{{ $recur = printf "Every %s" $day }}{{ else if eq $interval 2 }}{{ $recur = printf "Every other %s" $day }}{{ else }}{{ $recur = printf "Every %d weeks on %s" $interval $day }}{{ end -}}
+  {{- else -}}
+    {{- $badge = "Monthly" -}}
+    {{- $ord := index (slice "First" "Second" "Third" "Fourth" "Fifth") (sub (math.Min $nth 5 | int) 1) -}}
+    {{- if eq $interval 1 }}{{ $recur = printf "%s %s of every month" $ord $day }}{{ else }}{{ $recur = printf "%s %s every %d months" $ord $day $interval }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $byday := upper (substr ($start.Format "Mon") 0 2) -}}
 {{- $status := lower (printf "%v" ($p.Params.status | default "")) -}}
 {{- $where := delimit (slice ($p.Params.location | default "") ($p.Params.address | default "") | complement (slice "")) ", " -}}
 {{- $summary := $p.Params.summary | default ($p.Plain | replaceRE `\s+` " " | truncate 240 | strings.TrimSpace) -}}
 {{- $q := dict "text" $p.Title "loc" $where "body" (strings.TrimSpace (printf "%s\n%s" $summary $p.Permalink)) -}}
 {{- $enc := dict -}}
 {{- range $k, $v := $q }}{{ $enc = merge $enc (dict $k (replace (urlquery $v) "+" "%20")) }}{{ end -}}
-{{- $gs := $start.UTC.Format "20060102T150405Z" -}}
-{{- $ge := $end.UTC.Format "20060102T150405Z" -}}
+{{- $gs := $start.Format "20060102T150405" -}}
+{{- $ge := $end.Format "20060102T150405" -}}
 {{- $gcal := printf "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%s&dates=%s/%s&details=%s&location=%s&ctz=%s" $enc.text $gs $ge $enc.body $enc.loc (urlquery $tz) -}}
+{{- if $repeat -}}
+  {{- if eq $freq "weekly" }}{{ $gcal = printf "%s&recur=RRULE%%3AFREQ%%3DWEEKLY%%3BINTERVAL%%3D%d" $gcal $interval }}
+  {{- else }}{{ $gcal = printf "%s&recur=RRULE%%3AFREQ%%3DMONTHLY%%3BINTERVAL%%3D%d%%3BBYDAY%%3D%d%s" $gcal $interval $nth $byday }}{{ end -}}
+{{- end -}}
 {{- $os := $start.UTC.Format "2006-01-02T15:04:05Z" -}}
 {{- $oe := $end.UTC.Format "2006-01-02T15:04:05Z" -}}
 {{- $outlook := printf "https://outlook.live.com/calendar/0/deeplink/compose?path=%%2Fcalendar%%2Faction%%2Fcompose&rootPath=%%2Fcalendar%%2Fview%%2Fmonth&subject=%s&startdt=%s&enddt=%s&location=%s&body=%s" $enc.text $os $oe $enc.loc $enc.body -}}
@@ -49,6 +98,20 @@
   "o365" $o365
   "map" $map
   "ics" $ics
+  "repeat" $repeat
+  "freq" $freq
+  "nth" $nth
+  "byday" $byday
+  "badge" $badge
+  "interval" $interval
+  "until" $untilStr
+  "untilTime" $untilTime
+  "skip" $skip
+  "recur" $recur
+  "hasNext" $hasNext
+  "nextStart" $nextStart
+  "nextEnd" ($nextStart.Add $dur)
+  "nextLocal" ($nextStart.Format "2006-01-02T15:04")
   "summary" $summary
   "uid" (printf "%s@w0wml.org" (replace (strings.Trim $p.RelPermalink "/") "/" "-"))
 ) -}}
