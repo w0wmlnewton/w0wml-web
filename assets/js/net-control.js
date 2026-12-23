@@ -53,9 +53,9 @@
       ["say", ["Good evening. This is ", "ncs", ", ", "name", ", net control for the Newton Amateur Radio Association weekly net. The time is ", "now", " Central."]],
       ["say", ["This net meets every Tuesday at 8:00 PM on the ", "rpt", ". Its purpose is to practice good net procedure, share club news, and give everyone a chance to get on the air. It is an informal net. All licensed operators are welcome, including visitors and new operators."]],
       ["say", ["Is there any emergency or priority traffic for this net?"]],
-      ["cue", ["Pause five seconds and listen. If you hear \u201cbreak, break,\u201d use the emergency steps in the reference at the bottom of the page."]],
+      ["cue", ["Pause five seconds and listen. If you hear \u201cbreak, break,\u201d use the emergency steps in the guide above."]],
       ["say", ["Hearing none, we will proceed. Again, this is ", "ncs", "."]],
-      ["cue", ["Press \u201cStart the net\u201d above so the ID timer begins."]] ] },
+      ["cue", ["Press \u201cStart the net\u201d in Run the net below so the ID timer begins."]] ] },
     { id: "short", title: "Short-time and priority check-ins", parts: [
       ["say", ["We will begin with short-time check-ins, stations that have to leave early or have traffic for the net. Short-time stations, please call now with your callsign."]],
       ["cue", ["Log each one with the type \u201cShort-time.\u201d Acknowledge each: \u201cThank you, [name]. Callsign, thank you.\u201d"]] ] },
@@ -66,7 +66,7 @@
       ["cue", ["Pause, take any late stations, then read the callsigns back from the log to confirm."]] ] },
     { id: "id", title: "Station identification", parts: [
       ["say", ["This is ", "ncs", ", net control for the Newton Amateur Radio Association weekly net."]],
-      ["cue", ["Do this at least every ", "idmin", " minutes. The timer above counts down for you. Press \u201cI just identified\u201d afterward."]] ] },
+      ["cue", ["Do this at least every ", "idmin", " minutes. The timer in Run the net counts down for you. Press \u201cI just identified\u201d afterward."]] ] },
     { id: "round", title: "Round table", parts: [
       ["say", ["We will now go around the net in the order of check-in. When I call your callsign, go ahead with a comment, a question, or a story from your week, or say \u201cpass.\u201d Please keep it short so everyone gets a turn."]],
       ["cue", ["Call each station from the log by callsign and name. Make a note of questions and announcements in the notes box."]] ] },
@@ -79,7 +79,7 @@
     { id: "close", title: "Closing the net", parts: [
       ["say", ["If there is no further business, this net is now closed. We had ", "count", " check-ins tonight. Thank you to everyone who took part, and a special welcome to our visitors and new operators."]],
       ["say", ["The Newton Amateur Radio Association weekly net meets every Tuesday. Our next net is ", "nextnet", ", on the ", "rpt", ". All are welcome. This is ", "ncs", ", ", "name", ", closing the net at ", "now", " Central. 73, and good night."]],
-      ["cue", ["Press \u201cEnd the net\u201d above, then build the net report below."]] ] }
+      ["cue", ["Press \u201cEnd the net\u201d in Run the net below, then build and send the report."]] ] }
   ];
   var KEYS = { ncs: "[your callsign]", name: "[your name]", next: "[next club meeting]", nextnet: "[next net]" };
 

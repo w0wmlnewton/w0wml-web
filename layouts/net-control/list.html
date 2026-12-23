@@ -14,8 +14,8 @@
       </header>
 
       <div class="post-content-main net">
-<section class="card" aria-labelledby="h-setup">
-  <h2 id="h-setup">1. Net setup</h2>
+<section class="card compact" aria-labelledby="h-setup">
+  <h2 id="h-setup">Net setup</h2>
   <div class="grid">
     <div><label for="s-date">Net date</label><input id="s-date" type="date"></div>
     <div style="grid-column:span 2"><label for="s-rpt">Repeater</label><select id="s-rpt"></select></div>
@@ -25,12 +25,65 @@
       <div class="row nowrap"><input id="s-nextd" type="date" aria-label="Next net meeting date"><input id="s-nextt" type="time" aria-label="Next net meeting time"></div>
       <button id="b-nextreset" type="button" class="linkish">Use the usual next Tuesday, 8:00 PM</button></div>
   </div>
-  <p class="net-fixed"><strong>Repeater:</strong> <span id="rpt-line"></span> &nbsp;&middot;&nbsp; <strong>Net:</strong> Tuesdays at 8:00 PM Central</p>
-  <p class="hint">Your callsign and name are dropped into the script below, so you can read it straight off the screen. The repeater details and the next club meeting fill in by themselves. The next net starts as the following Tuesday at 8:00 PM. Change the date or time if the net moves.</p>
+  <p class="net-fixed"><strong>Repeater:</strong> <span id="rpt-line"></span> &nbsp;&middot;&nbsp; <strong>Net:</strong> Tuesdays at 8:00 PM Central. Your callsign and name fill into the script below.</p>
 </section>
 
-<section class="card" id="clock" aria-labelledby="h-clock">
-  <h2 id="h-clock">2. Net clock and ID timer</h2>
+<h2 class="group-title" id="h-guide">Quick guide</h2>
+<div class="guide">
+  <section class="card compact" aria-labelledby="h-g-id">
+    <h3 id="h-g-id">How to ID</h3>
+    <p>Say: <em>&ldquo;This is <span class="fill" data-k="ncs"></span>, net control for the Newton Amateur Radio Association.&rdquo;</em></p>
+    <ul class="tips">
+      <li>When you open the net, at least every <span class="fill" data-k="idmin">10</span> minutes, and when you close it.</li>
+      <li>The timer in &ldquo;Run the net&rdquo; below counts down and flashes when it is time.</li>
+    </ul>
+  </section>
+  <section class="card compact" aria-labelledby="h-g-ci">
+    <h3 id="h-g-ci">Taking check-ins</h3>
+    <ul class="tips">
+      <li>Short-time stations first, then everyone else, in the order you hear them.</li>
+      <li>Ask for the callsign in phonetics, plus a first name.</li>
+      <li>Repeat each callsign back. If you caught only part, say what you heard and ask again.</li>
+      <li>Add each one to the check-in log below. The time stamps itself.</li>
+      <li>Before closing, ask once more for anyone you missed.</li>
+    </ul>
+  </section>
+  <section class="card compact" aria-labelledby="h-g-em">
+    <h3 id="h-g-em">Emergency or priority traffic</h3>
+    <ol class="tips">
+      <li>Acknowledge right away: &ldquo;Station calling, go ahead with your emergency traffic.&rdquo;</li>
+      <li>Ask all other stations to stand by.</li>
+      <li>Get who, what, and where. In a real emergency, anyone can call 911.</li>
+      <li>Note it in the net notes. Resume only when the traffic is cleared.</li>
+    </ol>
+  </section>
+  <section class="card compact" aria-labelledby="h-g-tips">
+    <h3 id="h-g-tips">Tips</h3>
+    <ul class="tips">
+      <li><strong>Slow down.</strong> Keep transmissions short and pause so others can break in.</li>
+      <li><strong>Welcome everyone.</strong> New hams, visitors, and GMRS operators are who the club hopes to meet. Skip the jargon and invite them to a meeting.</li>
+      <li><strong>Quiet nets happen.</strong> Wait, call again, and close early if no one checks in.</li>
+      <li><strong>Handy phrases:</strong> &ldquo;say again,&rdquo; &ldquo;stand by,&rdquo; &ldquo;break, break&rdquo; (emergency), &ldquo;73&rdquo; (best regards).</li>
+    </ul>
+  </section>
+</div>
+<section class="card compact" aria-labelledby="h-g-ph">
+  <h3 id="h-g-ph">Phonetic alphabet</h3>
+  <p id="phonetics" class="phonetics"></p>
+</section>
+
+<h2 class="group-title" id="h-scripts">Net control script</h2>
+<section class="script-wrap" aria-labelledby="h-script">
+  <h2 id="h-script" class="sr">Net control script</h2>
+  <p class="hint script-hint">Tick each step when you finish it. <span class="fill">Highlighted</span> words fill in from the setup above. Italic lines are actions, not words to say.</p>
+  <div id="script"></div>
+  <p><button id="b-uncheck" type="button">Clear all ticks</button></p>
+</section>
+
+<h2 class="group-title" id="h-run">Run the net</h2>
+<div class="guide">
+<section class="card compact" id="clock" aria-labelledby="h-clock">
+  <h2 id="h-clock">Net clock and ID timer</h2>
   <div class="row">
     <button id="b-start" class="primary" type="button">Start the net</button>
     <button id="b-id" type="button" disabled>I just identified</button>
@@ -38,30 +91,16 @@
     <span id="clock-text" class="hint" aria-live="polite">Not started.</span>
   </div>
   <p id="id-alert" class="idalert" role="status" hidden></p>
-  <p class="hint">Starting the net begins the ID countdown. Identify with your callsign at the start, at least every <span class="fill" data-k="idmin">10</span> minutes, and at the end.</p>
 </section>
-
-<section class="card" aria-labelledby="h-tips">
-  <h2 id="h-tips">New to net control? Read this first</h2>
-  <ul class="tips">
-    <li><strong>Slow down.</strong> Speak slowly and clearly, keep each transmission short, and pause between transmissions so others can break in.</li>
-    <li><strong>Phonetics help.</strong> Ask stations to use phonetics for their callsign. If you only caught part of it, say what you heard and ask for it again.</li>
-    <li><strong>Emergencies come first.</strong> If anyone calls "break, break" with emergency or priority traffic, stop the net and take it. Anyone can call 911.</li>
-    <li><strong>Make people welcome.</strong> New hams, visitors, and GMRS operators are who the club is trying to meet. Skip the jargon and invite them to a meeting.</li>
-    <li><strong>Quiet nets happen.</strong> If nobody answers, wait, call again, and be patient. It is fine to close early if no one checks in.</li>
-    <li><strong>Log as you go.</strong> The check-in log below keeps the time for you. Read the callsigns back to confirm them.</li>
-  </ul>
+<section class="card compact" aria-labelledby="h-notes">
+  <h2 id="h-notes">Net notes</h2>
+  <label for="notes">Announcements, traffic, questions to follow up, anything worth remembering</label>
+  <textarea id="notes" rows="3"></textarea>
 </section>
+</div>
 
-<section class="card" aria-labelledby="h-script">
-  <h2 id="h-script">3. Net script</h2>
-  <p class="hint">Tick each step when you finish it. <span class="fill">Highlighted</span> words fill in from your setup. Italic lines in brackets are actions, not words to say.</p>
-  <div id="script"></div>
-  <p><button id="b-uncheck" type="button">Clear all ticks</button></p>
-</section>
-
-<section class="card" aria-labelledby="h-log">
-  <h2 id="h-log">4. Check-in log</h2>
+<section class="card compact" aria-labelledby="h-log">
+  <h2 id="h-log">Check-in log</h2>
   <form id="f-add" autocomplete="off">
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
       <div><label for="a-call">Callsign</label><input id="a-call" type="text" autocapitalize="characters" spellcheck="false" placeholder="KF0DUY"></div>
@@ -79,14 +118,9 @@
   <p id="log-empty" class="hint">No check-ins yet. Add the first one above; the time is stamped for you.</p>
 </section>
 
-<section class="card" aria-labelledby="h-notes">
-  <h2 id="h-notes">5. Net notes</h2>
-  <label for="notes">Announcements, traffic, questions to follow up, anything worth remembering</label>
-  <textarea id="notes" rows="6"></textarea>
-</section>
-
-<section class="card" aria-labelledby="h-report">
-  <h2 id="h-report">6. Net report</h2>
+<div class="guide">
+<section class="card compact" aria-labelledby="h-report">
+  <h2 id="h-report">Net report</h2>
   <div class="row">
     <button id="b-report" class="primary" type="button">Build report</button>
     <button id="b-copy" type="button" disabled>Copy report</button>
@@ -96,36 +130,19 @@
   </div>
   <p id="msg" class="hint" role="status" aria-live="polite"></p>
   <textarea id="report" rows="12" readonly hidden aria-label="Net report text"></textarea>
-  <div id="sendbox" class="sendbox">
-    <h3>Email the report</h3>
-    <div class="row">
-      <div style="flex:1;min-width:220px"><label for="r-to">Send to (email address)</label><input id="r-to" type="email" autocomplete="email" placeholder="name@example.com"></div>
-      <button id="b-send" type="button">Send report</button>
-    </div>
-    <p id="send-msg" class="hint" role="status" aria-live="polite"></p>
+  <p class="hint">Your log is saved in this browser while you work, so a refresh will not lose it. Copy or send the report before you close the page.</p>
+</section>
+<section class="card compact" id="sendbox" aria-labelledby="h-send">
+  <h2 id="h-send">Email the report</h2>
+  <div class="row">
+    <div style="flex:1;min-width:200px"><label for="r-to">Send to (email address)</label><input id="r-to" type="email" autocomplete="email" placeholder="name@example.com"></div>
+    <button id="b-send" type="button">Send report</button>
   </div>
-  <p class="hint">Your log is saved in this browser while you work, so a refresh will not lose it. It is only sent when you press Send report, so send or copy it before you close the page.</p>
+  <p id="send-msg" class="hint" role="status" aria-live="polite"></p>
+  <p class="hint">Sent only when you press the button. The report comes from this page, so check the address first.</p>
 </section>
+</div>
 
-<section class="card" aria-labelledby="h-ref">
-  <h2 id="h-ref">Quick reference</h2>
-  <h3>Phonetic alphabet</h3>
-  <p id="phonetics" class="phonetics"></p>
-  <h3>Handy phrases</h3>
-  <ul class="tips">
-    <li><strong>"Say again"</strong> asks a station to repeat. <strong>"Stand by"</strong> asks them to wait.</li>
-    <li><strong>"Net control"</strong> is you. Stations answer with their callsign when you call for them.</li>
-    <li><strong>"Break, break"</strong> means emergency or priority traffic. Everything else waits.</li>
-    <li><strong>"73"</strong> means best regards, and is how most nets sign off.</li>
-  </ul>
-  <h3>If someone calls with emergency traffic</h3>
-  <ol class="tips">
-    <li>Acknowledge right away: "Station calling, go ahead with your emergency traffic."</li>
-    <li>Ask all other stations to stand by.</li>
-    <li>Get who, what, and where. If it is a real emergency, anyone can call 911.</li>
-    <li>Log it in the notes. Resume the net only when the traffic is cleared.</li>
-  </ol>
-</section>
       </div>
     </article>
   </div>

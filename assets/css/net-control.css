@@ -87,8 +87,6 @@
 @media (prefers-reduced-motion: reduce) { .net .idalert.now { animation: none; } }
 
 /* script */
-.net .step { padding: 0.9rem 0; border-top: 1px solid var(--glass-border); }
-.net .step:first-of-type { border-top: 0; }
 .net .step-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
 .net .step-head h3 { margin: 0; font-size: 1.1rem; }
 .net .step-head input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent-primary); }
@@ -115,8 +113,6 @@
 .net .sr { position: absolute; left: -9999px; }
 
 /* email the report, quick reference */
-.net .sendbox { margin-top: 1.2rem; padding-top: 0.4rem; border-top: 1px solid var(--glass-border); }
-.net .sendbox h3 { margin: 0.6rem 0; }
 .net .phonetics { margin: 0; columns: 3 150px; color: var(--text-secondary); }
 .net .phonetics span { display: block; }
 
@@ -124,9 +120,43 @@
 @media print {
   body:has(.net-page) header, body:has(.net-page) footer, body:has(.net-page) .scroll-to-top { display: none !important; }
   .net #clock, .net #sendbox, .net form#f-add, .net #b-uncheck, .net .card:has(#report) { display: none !important; }
-  .net .card { break-inside: avoid-page; background: none; border-color: #999; }
+  .net .card, .net .step { break-inside: avoid-page; background: none; border-color: #999; }
   .net, .net .card h2, .net .card h3, .net .say, .net .tips, .net .hint { color: #000 !important; }
   .net .fill { background: none; color: #000; text-decoration: underline; }
   .net .say { background: none; }
   .net td input, .net td select { border: 0; color: #000; }
 }
+
+/* ---- condensed layout: setup and guide first, then the script, then running the net ---- */
+.net .card.compact { padding: 0.8rem 1rem; margin-bottom: 1rem; }
+.net .card.compact h2 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+.net .card.compact h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--accent-primary); }
+.net .card.compact p { margin: 0.3rem 0; }
+.net .card.compact .tips { padding-left: 1.1rem; font-size: 0.93rem; }
+.net .card.compact .tips li { margin: 0.2rem 0; }
+.net .card.compact .grid { gap: 0.6rem; }
+.net .card.compact .net-fixed { margin-top: 0.7rem; font-size: 0.93rem; }
+.net .group-title {
+  margin: 1.8rem 0 0.8rem; padding-bottom: 0.35rem; font-size: 1.35rem;
+  color: var(--text-primary); border-bottom: 2px solid var(--accent-primary);
+}
+.net .guide { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); margin-bottom: 1rem; }
+@media (max-width: 440px) { .net .guide { grid-template-columns: 1fr; } }
+.net .guide .card { margin: 0; }
+.net .phonetics { columns: 6 110px; font-size: 0.93rem; }
+.net #script { columns: 2 380px; column-gap: 1rem; }
+.net .step {
+  break-inside: avoid; margin: 0 0 0.9rem; padding: 0.6rem 0.8rem 0.5rem;
+  background: var(--glass-surface); border: 1px solid var(--glass-border); border-radius: 12px;
+}
+.net .step:first-of-type { border-top: 1px solid var(--glass-border); }
+.net .step.done { border-color: var(--accent-primary); }
+.net .step-head { margin-bottom: 0.2rem; }
+.net .script-hint { margin: 0 0 0.7rem; }
+.net .script-wrap > p:last-child { margin: 0.2rem 0 0; }
+@media (max-width: 440px) { .net #script { columns: 1; } }
+.net .step-head h3 { font-size: 1rem; color: var(--text-primary); }
+.net .say { margin: 0.25rem 0; padding: 0.4rem 0.7rem; font-size: 0.96rem; line-height: 1.5; }
+.net .cue { margin: 0.2rem 0; font-size: 0.88rem; }
+.net #script + p { margin: 0.6rem 0 0; }
+.net .guide > .card .hint:last-child { margin-bottom: 0; }
