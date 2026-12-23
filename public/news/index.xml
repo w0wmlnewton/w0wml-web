@@ -1,40 +1,45 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>News on Newton Amateur Radio Association | W0WML</title>
-    <link>http://localhost:1313/news/</link>
-    <description>Recent content in News on Newton Amateur Radio Association | W0WML</description>
-    <generator>Hugo</generator>
-    <language>en-US</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 -0600</lastBuildDate>
-    <atom:link href="http://localhost:1313/news/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>GMRS Is Growing, and Everyone Is Welcome</title>
-      <link>http://localhost:1313/news/gmrs-is-growing-and-everyone-is-welcome/</link>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 -0600</pubDate>
-      <guid>http://localhost:1313/news/gmrs-is-growing-and-everyone-is-welcome/</guid>
-      <description>&lt;div style=&#34;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;&#34;&gt;&#xA;      &lt;iframe allow=&#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen&#34; loading=&#34;eager&#34; referrerpolicy=&#34;strict-origin-when-cross-origin&#34; src=&#34;https://www.youtube.com/embed/2RJC5o5kJ6Q?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0&#34; style=&#34;position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;&#34; title=&#34;YouTube video&#34;&gt;&lt;/iframe&gt;&#xA;    &lt;/div&gt;&#xA;&#xA;&lt;p&gt;This video is worth a few minutes of your time. The numbers behind GMRS are interesting, and the growth they show is great news for everyone who loves radio.&lt;/p&gt;&#xA;&lt;p&gt;GMRS is a wonderful part of the hobby on its own. A GMRS license does not require an exam, one license covers your immediate family, and it opens the door to handhelds, mobile radios, and repeaters. It is also one of the easiest ways to get started. Plenty of people who pick up a GMRS radio for the trail, the farm, or the family road trip find out they enjoy radio, and then start asking what else is out there. That curiosity is how a lot of full amateur radio licenses begin.&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>December Meeting Date and Time</title>
-      <link>http://localhost:1313/news/december-meeting-date-and-time/</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
-      <guid>http://localhost:1313/news/december-meeting-date-and-time/</guid>
-      <description>&lt;p&gt;We look forward to seeing you at Decembers Meeting. We will be meeting on December 14th at 6:30 at the Salvation Army Loan Closet located at 424 S 2nd Ave E, Newton, IA 50208.&lt;/p&gt;&#xA;&lt;p&gt;From President Ryan Ficken:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Open Agenda for the Evening&lt;/li&gt;&#xA;&lt;li&gt;Nominations For Officers&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Welcome to the New W0WML Website</title>
-      <link>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
-      <guid>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</guid>
-      <description>&lt;p&gt;Welcome to the new W0WML Website. More content to come as we rebuild information and content to share with the ham radio community&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>After-Meeting Project: Tape Measure Yagis</title>
-      <link>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</link>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 -0600</pubDate>
-      <guid>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</guid>
-      <description>&lt;p&gt;The meeting does not always end when the meeting ends. After November&amp;rsquo;s meeting, Brian, Jimmy, Jim, AJ, Ryan, and Calvin stayed behind and built Tape Measure Yagi antennas.&lt;/p&gt;&#xA;&lt;figure&gt;&lt;img src=&#34;http://localhost:1313/posts/images/IMG_3384.jpg&#34;&#xA;    alt=&#34;Club members building tape measure Yagi antennas&#34;&gt;&lt;figcaption&gt;&#xA;      &lt;p&gt;Members hard at work after the November meeting.&lt;/p&gt;&#xA;    &lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;h2 id=&#34;why-a-tape-measure-yagi&#34;&gt;Why a tape measure Yagi?&lt;/h2&gt;&#xA;&lt;p&gt;A Yagi is a directional antenna. Instead of sending your signal out in every direction, it focuses it where you point it, which helps you reach farther and hear weaker signals. The tape measure version is popular because it is cheap, light, and easy to build. The flexible metal tape makes the antenna elements, and the whole thing is simple enough to put together in an evening.&lt;/p&gt;</description>
-    </item>
-  </channel>
+	<channel>
+		<title>News on Newton Amateur Radio Association | W0WML</title>
+		<link>http://localhost:1313/news/</link>
+		<description>Recent content in News on Newton Amateur Radio Association | W0WML</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 16 Dec 2026 00:00:00 -0600</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/news/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>GMRS Is Growing, and Everyone Is Welcome</title>
+				<link>http://localhost:1313/news/gmrs-is-growing-and-everyone-is-welcome/</link>
+				<pubDate>Wed, 16 Dec 2026 00:00:00 -0600</pubDate>
+				<guid>http://localhost:1313/news/gmrs-is-growing-and-everyone-is-welcome/</guid>
+				<description>&lt;div style=&#34;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;&#34;&gt;&#xA;&#x9;&#x9;&#x9;&lt;iframe allow=&#34;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen&#34; loading=&#34;eager&#34; referrerpolicy=&#34;strict-origin-when-cross-origin&#34; src=&#34;https://www.youtube.com/embed/2RJC5o5kJ6Q?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0&#34; style=&#34;position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;&#34; title=&#34;YouTube video&#34;&gt;&lt;/iframe&gt;&#xA;&#x9;&#x9;&lt;/div&gt;&#xA;&#xA;&lt;p&gt;This video is worth a few minutes of your time. The numbers behind GMRS are interesting, and the growth they show is great news for everyone who loves radio.&lt;/p&gt;&#xA;&lt;p&gt;GMRS is a wonderful part of the hobby on its own. A GMRS license does not require an exam, one license covers your immediate family, and it opens the door to handhelds, mobile radios, and repeaters. It is also one of the easiest ways to get started. Plenty of people who pick up a GMRS radio for the trail, the farm, or the family road trip find out they enjoy radio, and then start asking what else is out there. That curiosity is how a lot of full amateur radio licenses begin.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>December Meeting Date and Time</title>
+				<link>http://localhost:1313/news/december-meeting-date-and-time/</link>
+				<pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+				<guid>http://localhost:1313/news/december-meeting-date-and-time/</guid>
+				<description>&lt;p&gt;We look forward to seeing you at Decembers Meeting. We will be meeting on December 14th at 6:30 at the Salvation Army Loan Closet located at 424 S 2nd Ave E, Newton, IA 50208.&lt;/p&gt;&#xA;&lt;p&gt;From President Ryan Ficken:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Open Agenda for the Evening&lt;/li&gt;&#xA;&lt;li&gt;Nominations For Officers&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+			<item>
+				<title>Welcome to the New W0WML Website</title>
+				<link>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</link>
+				<pubDate>Mon, 07 Dec 2026 00:00:00 -0600</pubDate>
+				<guid>http://localhost:1313/news/welcome-to-the-new-w0wml-website/</guid>
+				<description>&lt;p&gt;Welcome to the new W0WML Website. More content to come as we rebuild information and content to share with the ham radio community&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>After-Meeting Project: Tape Measure Yagis</title>
+				<link>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</link>
+				<pubDate>Sun, 08 Nov 2026 00:00:00 -0600</pubDate>
+				<guid>http://localhost:1313/news/after-meeting-project-tape-measure-yagis/</guid>
+				<description>&lt;p&gt;The meeting does not always end when the meeting ends. After November&amp;rsquo;s meeting, Brian, Jimmy, Jim, AJ, Ryan, and Calvin stayed behind and built Tape Measure Yagi antennas.&lt;/p&gt;&#xA;&lt;figure&gt;&lt;img src=&#34;http://localhost:1313/posts/images/IMG_3384.jpg&#34;&#xA;&#x9;&#x9;&#x9;alt=&#34;Club members building tape measure Yagi antennas&#34;&gt;&lt;figcaption&gt;&#xA;&#x9;&#x9;&#x9;&lt;p&gt;Members hard at work after the November meeting.&lt;/p&gt;&#xA;&#x9;&#x9;&lt;/figcaption&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;h2 id=&#34;why-a-tape-measure-yagi&#34;&gt;Why a tape measure Yagi?&lt;/h2&gt;&#xA;&lt;p&gt;A Yagi is a directional antenna. Instead of sending your signal out in every direction, it focuses it where you point it, which helps you reach farther and hear weaker signals. The tape measure version is popular because it is cheap, light, and easy to build. The flexible metal tape makes the antenna elements, and the whole thing is simple enough to put together in an evening.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

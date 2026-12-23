@@ -1,217 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Net Control Guide and Check-In Log</title>
-<meta name="robots" content="noindex, nofollow">
-<style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#14213d;--muted:#5a6779;--line:#d6dde8;--accent:#0560bb;--accent-ink:#fff;--navy:#002868;--gold:#f8c820;--fill:#fff4c2;--fill-ink:#4a3800;--warn:#b3121a;--ok:#13795b;--field:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1324;--card:#121c33;--ink:#e8edf7;--muted:#9fb0c9;--line:#26365a;--accent:#f8c820;--accent-ink:#0b1324;--navy:#0b1324;--fill:#3a3210;--fill-ink:#ffe27a;--warn:#ff6b72;--ok:#5fd4a8;--field:#0e182d}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{line-height:1.2;margin:0}
-a{color:var(--accent)}
-.wrap{max-width:980px;margin:0 auto;padding:0 1rem 4rem}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-header.top{background:linear-gradient(135deg,#002868,#0560bb);color:#fff;border-bottom:4px solid var(--gold)}
-header.top .wrap{padding-top:1.6rem;padding-bottom:1.4rem}
-header.top p{margin:.4rem 0 0;color:#dbe7ff}
-header.top .call{display:inline-block;background:var(--gold);color:#002868;font-weight:800;letter-spacing:.06em;padding:.1rem .6rem;border-radius:6px;margin-bottom:.6rem}
-header.top h1{font-size:clamp(1.6rem,4vw,2.2rem)}
-</style>
-<header class="top"><div class="wrap">
-  <span class="call">W0WML</span>
-  <h1>Net Control Guide and Check-In Log</h1>
-  <p>Newton Amateur Radio Association weekly net, Tuesdays at 8:00 PM Central. Fill in the setup, read the script top to bottom, and log check-ins as you go.</p>
-</div></header>
-
-<style>
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:1.2rem 0}
-.card h2{font-size:1.25rem;margin-bottom:.7rem}
-.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-@media (max-width:520px){.grid>[style*="span 2"]{grid-column:auto!important}}
-label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.04em}
-input,select,textarea,button{font:inherit;color:var(--ink)}
-input[type=text],input[type=date],select,textarea{width:100%;padding:.5rem .6rem;background:var(--field);border:1px solid var(--line);border-radius:8px}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button{cursor:pointer;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
-button:hover{border-color:var(--accent)}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-button.danger{color:var(--warn)}
-.hint{color:var(--muted);font-size:.9rem}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-</style>
-<div class="wrap">
-
-<section class="card" aria-labelledby="h-setup">
-  <h2 id="h-setup">1. Net setup</h2>
-  <div class="grid">
-    <div><label for="s-date">Date</label><input id="s-date" type="date"></div>
-    <div><label for="s-ncs">Your callsign (net control)</label><input id="s-ncs" type="text" autocomplete="off" placeholder="e.g. KF0DUY"></div>
-    <div><label for="s-name">Your first name</label><input id="s-name" type="text" autocomplete="off"></div>
-    <div><label for="s-freq">Frequency or repeater</label><input id="s-freq" type="text" autocomplete="off" placeholder="e.g. 146.xxx MHz"></div>
-    <div style="grid-column:span 2"><label for="s-service">Radio service</label>
-      <select id="s-service"><option value="amateur">Amateur radio (ID every 10 min)</option><option value="gmrs">GMRS (ID every 15 min)</option></select></div>
-    <div style="grid-column:span 2"><label for="s-next">Next club meeting</label><input id="s-next" type="text" autocomplete="off"></div>
-  </div>
-  <p class="hint">Whatever you type here is dropped into the script below, so you can read it straight off the screen.</p>
-</section>
-
-<section class="card" id="clock" aria-labelledby="h-clock">
-  <h2 id="h-clock">2. Net clock and ID timer</h2>
-  <div class="row">
-    <button id="b-start" class="primary" type="button">Start the net</button>
-    <button id="b-id" type="button" disabled>I just identified</button>
-    <button id="b-end" type="button" disabled>End the net</button>
-    <span id="clock-text" class="hint" aria-live="polite">Not started.</span>
-  </div>
-  <p id="id-alert" class="idalert" role="status" hidden></p>
-  <p class="hint">Starting the net begins the ID countdown. Identify with your callsign at the start, at least every <span class="fill" data-k="idmin">10</span> minutes, and at the end.</p>
-</section>
-<style>
-.idalert{margin:.7rem 0 0;padding:.6rem .8rem;border-radius:8px;font-weight:800;background:var(--warn);color:#fff}
-.idalert.soon{background:var(--gold);color:#002868}
-@keyframes pulse{50%{opacity:.55}}
-.idalert.now{animation:pulse 1s infinite}
-</style>
-
-<section class="card" aria-labelledby="h-tips">
-  <h2 id="h-tips">New to net control? Read this first</h2>
-  <ul class="tips">
-    <li><strong>Slow down.</strong> Speak slowly and clearly, keep each transmission short, and pause between transmissions so others can break in.</li>
-    <li><strong>Phonetics help.</strong> Ask stations to use phonetics for their callsign. If you only caught part of it, say what you heard and ask for it again.</li>
-    <li><strong>Emergencies come first.</strong> If anyone calls "break, break" with emergency or priority traffic, stop the net and take it. Anyone can call 911.</li>
-    <li><strong>Make people welcome.</strong> New hams, visitors, and GMRS operators are who the club is trying to meet. Skip the jargon and invite them to a meeting.</li>
-    <li><strong>Quiet nets happen.</strong> If nobody answers, wait, call again, and be patient. It is fine to close early if no one checks in.</li>
-    <li><strong>Log as you go.</strong> The check-in log below keeps the time for you. Read the callsigns back to confirm them.</li>
-  </ul>
-</section>
-<style>.tips{margin:0;padding-left:1.2rem}.tips li{margin:.35rem 0}</style>
-
-<section class="card" aria-labelledby="h-script">
-  <h2 id="h-script">3. Net script</h2>
-  <p class="hint">Tick each step when you finish it. <span class="fill">Highlighted</span> words fill in from your setup. Italic lines in brackets are actions, not words to say.</p>
-  <div id="script"></div>
-  <p><button id="b-uncheck" type="button">Clear all ticks</button></p>
-</section>
-<style>
-.step{border-top:1px solid var(--line);padding:.9rem 0}
-.step:first-of-type{border-top:0}
-.step-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
-.step-head h3{font-size:1.1rem}
-.step-head input{width:1.3rem;height:1.3rem;accent-color:var(--accent)}
-.step.done .say,.step.done .cue{opacity:.45}
-.step.done h3{text-decoration:line-through}
-.say{margin:.4rem 0;padding:.55rem .8rem;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 8px 8px 0}
-.cue{margin:.4rem 0;color:var(--muted);font-style:italic}
-.fill{background:var(--fill);color:var(--fill-ink);padding:0 .25rem;border-radius:4px;font-weight:700}
-.fill.empty{outline:1px dashed var(--muted)}
-</style>
-
-<section class="card" aria-labelledby="h-log">
-  <h2 id="h-log">4. Check-in log</h2>
-  <form id="f-add" autocomplete="off">
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-      <div><label for="a-call">Callsign</label><input id="a-call" type="text" autocapitalize="characters" spellcheck="false" placeholder="KF0DUY"></div>
-      <div><label for="a-name">Name</label><input id="a-name" type="text"></div>
-      <div><label for="a-loc">Location</label><input id="a-loc" type="text" placeholder="Newton"></div>
-      <div><label for="a-type">Type</label>
-        <select id="a-type"><option>Regular</option><option>Short-time</option><option>Visitor</option><option>New operator</option><option>Late</option><option>Listener</option></select></div>
-      <div style="grid-column:1/-1"><label for="a-comment">Comments or traffic</label><input id="a-comment" type="text"></div>
-    </div>
-    <p id="phon" class="phon" aria-live="polite"></p>
-    <p id="dupmsg" class="dup" role="alert" hidden></p>
-    <div class="row"><button class="primary" type="submit">Add check-in</button><span id="count" class="hint"></span></div>
-  </form>
-  <div class="tablewrap"><table id="log"><thead><tr><th>#</th><th>Time</th><th>Callsign</th><th>Name</th><th>Location</th><th>Type</th><th>Comments</th><th><span class="sr">Remove</span></th></tr></thead><tbody></tbody></table></div>
-  <p id="log-empty" class="hint">No check-ins yet. Add the first one above; the time is stamped for you.</p>
-</section>
-<style>
-.phon{min-height:1.4rem;margin:.4rem 0;color:var(--accent);font-weight:700;letter-spacing:.02em}
-.dup{margin:.4rem 0;padding:.5rem .7rem;border-radius:8px;background:var(--fill);color:var(--fill-ink);font-weight:700}
-.tablewrap{overflow-x:auto;margin-top:1rem}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th,td{padding:.3rem .4rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-td input,td select{padding:.25rem .35rem;border-color:transparent;background:transparent;min-width:5rem}
-td:nth-child(2) input{min-width:6.5rem}
-td input:hover,td input:focus{border-color:var(--line);background:var(--field)}
-td.call input{font-weight:800;text-transform:uppercase}
-td.n{color:var(--muted);width:2rem}
-.sr{position:absolute;left:-9999px}
-.sendbox{margin-top:1.2rem;padding-top:.4rem;border-top:1px solid var(--line)}
-.sendbox h3{font-size:1rem;margin:.6rem 0}
-</style>
-
-<section class="card" aria-labelledby="h-notes">
-  <h2 id="h-notes">5. Net notes</h2>
-  <label for="notes">Announcements, traffic, questions to follow up, anything worth remembering</label>
-  <textarea id="notes" rows="6"></textarea>
-</section>
-
-<section class="card" aria-labelledby="h-report">
-  <h2 id="h-report">6. Net report</h2>
-  <div class="row">
-    <button id="b-report" class="primary" type="button">Build report</button>
-    <button id="b-copy" type="button" disabled>Copy report</button>
-    <button id="b-csv" type="button" hidden>Download log (CSV)</button>
-    <button id="b-print" type="button">Print this page</button>
-    <button id="b-new" type="button" class="danger">Start a new net</button>
-  </div>
-  <p id="msg" class="hint" role="status" aria-live="polite"></p>
-  <textarea id="report" rows="12" readonly hidden aria-label="Net report text"></textarea>
-  <div id="sendbox" class="sendbox">
-    <h3>Email the report</h3>
-    <div class="row">
-      <div style="flex:1;min-width:220px"><label for="r-to">Send to (email address)</label><input id="r-to" type="email" autocomplete="email" placeholder="name@example.com"></div>
-      <button id="b-send" type="button">Send report</button>
-    </div>
-    <p id="send-msg" class="hint" role="status" aria-live="polite"></p>
-  </div>
-  <p class="hint">Your log is saved in this browser while you work, so a refresh will not lose it. It is only sent when you press Send report, so send or copy it before you close the page.</p>
-</section>
-
-<section class="card" aria-labelledby="h-ref">
-  <h2 id="h-ref">Quick reference</h2>
-  <h3>Phonetic alphabet</h3>
-  <p id="phonetics" class="phonetics"></p>
-  <h3>Handy phrases</h3>
-  <ul class="tips">
-    <li><strong>"Say again"</strong> asks a station to repeat. <strong>"Stand by"</strong> asks them to wait.</li>
-    <li><strong>"Net control"</strong> is you. Stations answer with their callsign when you call for them.</li>
-    <li><strong>"Break, break"</strong> means emergency or priority traffic. Everything else waits.</li>
-    <li><strong>"73"</strong> means best regards, and is how most nets sign off.</li>
-  </ul>
-  <h3>If someone calls with emergency traffic</h3>
-  <ol class="tips">
-    <li>Acknowledge right away: "Station calling, go ahead with your emergency traffic."</li>
-    <li>Ask all other stations to stand by.</li>
-    <li>Get who, what, and where. If it is a real emergency, anyone can call 911.</li>
-    <li>Log it in the notes. Resume the net only when the traffic is cleared.</li>
-  </ol>
-</section>
-<style>.card h3{font-size:1rem;margin:1rem 0 .3rem}.phonetics{columns:3 150px;margin:0}.phonetics span{display:block}</style>
-
-</div>
-<style>
-@media print{
-  body{background:#fff;color:#000;font-size:11pt}
-  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
-  header.top p{color:#333}
-  .card{border:1px solid #999;break-inside:avoid-page;box-shadow:none}
-  #clock,#sendbox,form#f-add,#b-uncheck,#h-report,#h-report ~ *,.card:has(#report),.hint a{display:none!important}
-  .fill{background:none;color:#000;text-decoration:underline}
-  .say{background:none}
-  td input,td select{border:0}
-}
-</style>
-
-<script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -221,30 +7,51 @@ td.n{color:var(--muted);width:2rem}
 
   function chicagoDate() { try { return new Date().toLocaleDateString("en-CA", { timeZone: TZ }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
   function clock(ms) { try { return new Date(ms == null ? Date.now() : ms).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" }); } catch (e) { return new Date(ms == null ? Date.now() : ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } }
-  function nextMeeting() {
-    var p = chicagoDate().split("-"), y = +p[0], m = +p[1] - 1, d = +p[2];
+  /* Repeaters offered in the setup list. To add one, add a line here (the first is the default). */
+  var REPEATERS = [
+    { id: "newton", name: "Newton Repeater", freq: "147.030 MHz", pl: "114.8" }
+  ];
+  function repeater() {
+    var id = S && S.setup && S.setup.repeater;
+    return REPEATERS.filter(function (r) { return r.id === id; })[0] || REPEATERS[0];
+  }
+  function rptText() { var r = repeater(); return r.name + ", " + r.freq + ", PL tone " + r.pl; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoOf(t) { return t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate()); }
+  function nextMeetingISO(from) {
+    var p = (from || chicagoDate()).split("-"), y = +p[0], m = +p[1] - 1, d = +p[2];
     for (var i = 0; i < 3; i++) {
       var first = new Date(y, m + i, 1), day = 1 + ((1 - first.getDay() + 7) % 7) + 7;
       var t = new Date(first.getFullYear(), first.getMonth(), day);
-      if (i > 0 || day >= d) return t.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + " at 6:00 PM";
+      if (i > 0 || day > d) return isoOf(t);
     }
     return "";
   }
+  function fmtDay(iso) { var q = iso.split("-"); return new Date(+q[0], +q[1] - 1, +q[2]).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); }
+  function fmtTime(hhmm) { var h = +hhmm.slice(0, 2), m = hhmm.slice(3, 5); return ((h % 12) || 12) + ":" + m + " " + (h < 12 ? "AM" : "PM"); }
+  function clubText() { var d = nextMeetingISO(S.setup.date); return d ? fmtDay(d) + " at 6:00 PM" : ""; }
+  /* the next net: the Tuesday after the chosen net date, unless the operator picks another */
+  function nextTuesdayISO(from) {
+    var p = (from || chicagoDate()).split("-"), t = new Date(+p[0], +p[1] - 1, +p[2]);
+    t.setDate(t.getDate() + (((2 - t.getDay() + 7) % 7) || 7));
+    return isoOf(t);
+  }
+  function nextNetText() { var s = S.setup, d = s.nextDate || nextTuesdayISO(s.date); return fmtDay(d) + " at " + fmtTime(s.nextTime || "20:00"); }
   function blank() {
-    return { setup: { date: chicagoDate(), ncs: "", name: "", freq: "", service: "amateur", next: nextMeeting() },
+    return { setup: { date: chicagoDate(), ncs: "", name: "", repeater: REPEATERS[0].id },
              rows: [], notes: "", done: {}, netStart: null, netEnd: null, lastId: null, seq: 0 };
   }
   var S = blank();
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.setup && v.rows) return v; } catch (e) {} return null; }
   function save() { persist(); }
-  function idMinutes() { return S.setup.service === "gmrs" ? 15 : 10; }
+  function idMinutes() { return 10; }
 
   /* ---------- script ---------- */
   var STEPS = [
     { id: "open", title: "Opening the net", parts: [
       ["say", ["Good evening. This is ", "ncs", ", ", "name", ", net control for the Newton Amateur Radio Association weekly net. The time is ", "now", " Central."]],
-      ["say", ["This net meets every Tuesday at 8:00 PM on ", "freq", ". Its purpose is to practice good net procedure, share club news, and give everyone a chance to get on the air. It is an informal net. All licensed operators are welcome, including visitors and new operators."]],
+      ["say", ["This net meets every Tuesday at 8:00 PM on the ", "rpt", ". Its purpose is to practice good net procedure, share club news, and give everyone a chance to get on the air. It is an informal net. All licensed operators are welcome, including visitors and new operators."]],
       ["say", ["Is there any emergency or priority traffic for this net?"]],
       ["cue", ["Pause five seconds and listen. If you hear \u201cbreak, break,\u201d use the emergency steps in the reference at the bottom of the page."]],
       ["say", ["Hearing none, we will proceed. Again, this is ", "ncs", "."]],
@@ -271,10 +78,10 @@ td.n{color:var(--muted);width:2rem}
       ["cue", ["Pause and listen."]] ] },
     { id: "close", title: "Closing the net", parts: [
       ["say", ["If there is no further business, this net is now closed. We had ", "count", " check-ins tonight. Thank you to everyone who took part, and a special welcome to our visitors and new operators."]],
-      ["say", ["The Newton Amateur Radio Association weekly net meets every Tuesday at 8:00 PM on ", "freq", ". All are welcome. This is ", "ncs", ", ", "name", ", closing the net at ", "now", " Central. 73, and good night."]],
+      ["say", ["The Newton Amateur Radio Association weekly net meets every Tuesday. Our next net is ", "nextnet", ", on the ", "rpt", ". All are welcome. This is ", "ncs", ", ", "name", ", closing the net at ", "now", " Central. 73, and good night."]],
       ["cue", ["Press \u201cEnd the net\u201d above, then build the net report below."]] ] }
   ];
-  var KEYS = { ncs: "[your callsign]", name: "[your name]", freq: "[frequency]", next: "[next meeting]" };
+  var KEYS = { ncs: "[your callsign]", name: "[your name]", next: "[next club meeting]", nextnet: "[next net]" };
 
   function fillValue(k) {
     var s = S.setup;
@@ -282,9 +89,13 @@ td.n{color:var(--muted);width:2rem}
     if (k === "now") return clock();
     if (k === "count") return String(S.rows.length);
     if (k === "idmin") return String(idMinutes());
+    if (k === "next") return clubText();
+    if (k === "nextnet") return nextNetText();
+    if (k === "rpt") return rptText();
     return s[k] || "";
   }
   function paintFills() {
+    var rl = $("rpt-line"); if (rl) rl.textContent = repeater().name + ", " + repeater().freq + ", PL tone " + repeater().pl + " Hz";
     document.querySelectorAll(".fill[data-k]").forEach(function (el) {
       var v = fillValue(el.getAttribute("data-k"));
       el.textContent = v || KEYS[el.getAttribute("data-k")] || "";
@@ -305,7 +116,7 @@ td.n{color:var(--muted);width:2rem}
       st.parts.forEach(function (p) {
         var el = document.createElement("p"); el.className = p[0];
         p[1].forEach(function (piece) {
-          if (piece === "ncs" || piece === "name" || piece === "freq" || piece === "next" || piece === "now" || piece === "count" || piece === "idmin") {
+          if (piece === "ncs" || piece === "name" || piece === "next" || piece === "nextnet" || piece === "rpt" || piece === "now" || piece === "count" || piece === "idmin") {
             var sp = document.createElement("span"); sp.className = "fill"; sp.setAttribute("data-k", piece); el.appendChild(sp);
           } else { el.appendChild(document.createTextNode(piece)); }
         });
@@ -317,11 +128,27 @@ td.n{color:var(--muted);width:2rem}
   }
 
   /* ---------- setup ---------- */
-  var SETUP = { "s-date": "date", "s-ncs": "ncs", "s-name": "name", "s-freq": "freq", "s-service": "service", "s-next": "next" };
-  function syncSetup() { Object.keys(SETUP).forEach(function (id) { $(id).value = S.setup[SETUP[id]] || ""; }); }
+  var SETUP = { "s-date": "date", "s-rpt": "repeater", "s-ncs": "ncs", "s-name": "name", "s-nextd": "nextDate", "s-nextt": "nextTime" };
+  function fillRepeaters() {
+    var sel = $("s-rpt"); sel.textContent = "";
+    REPEATERS.forEach(function (r) { var o = document.createElement("option"); o.value = r.id; o.textContent = r.name + " \u2013 " + r.freq; sel.appendChild(o); });
+    sel.value = repeater().id;
+  }
+  function syncSetup() {
+    fillRepeaters(); Object.keys(SETUP).forEach(function (id) { $(id).value = S.setup[SETUP[id]] || ""; });
+    $("s-rpt").value = repeater().id; syncNext(); }
+  function syncNext() {
+    $("s-nextd").value = S.setup.nextDate || nextTuesdayISO(S.setup.date);
+    $("s-nextt").value = S.setup.nextTime || "20:00";
+  }
   Object.keys(SETUP).forEach(function (id) {
-    $(id).addEventListener("input", function () { S.setup[SETUP[id]] = $(id).value; paintFills(); save(); });
+    $(id).addEventListener("input", function () {
+      S.setup[SETUP[id]] = $(id).value;
+      if (id === "s-date" && !S.setup.nextDate) syncNext();   // the usual next Tuesday follows the net date
+      paintFills(); save();
+    });
   });
+  $("b-nextreset").addEventListener("click", function () { S.setup.nextDate = ""; S.setup.nextTime = ""; syncNext(); paintFills(); save(); });
 
   /* ---------- clock and ID timer ---------- */
   function mmss(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2); }
@@ -390,7 +217,7 @@ td.n{color:var(--muted);width:2rem}
   function reportText() {
     var s = S.setup, L = [];
     L.push("Newton Amateur Radio Association weekly net");
-    L.push("Date: " + s.date + (s.freq ? "    Frequency: " + s.freq : ""));
+    L.push("Date: " + s.date + "    Repeater: " + rptText());
     L.push("Net control: " + ((s.ncs || "").toUpperCase() || "(not entered)") + (s.name ? ", " + s.name : ""));
     if (S.netStart) L.push("Started " + clock(S.netStart) + (S.netEnd ? ", ended " + clock(S.netEnd) : ""));
     L.push("Check-ins: " + S.rows.length);
@@ -419,8 +246,8 @@ td.n{color:var(--muted);width:2rem}
     var b = $("b-new");
     if (!armed) { armed = setTimeout(function () { armed = null; b.textContent = "Start a new net"; }, 4000); b.textContent = "Click again to clear everything"; return; }
     clearTimeout(armed); armed = null; b.textContent = "Start a new net";
-    var keep = S.setup; S = blank(); S.setup.ncs = keep.ncs; S.setup.name = keep.name; S.setup.freq = keep.freq; S.setup.service = keep.service;
-    $("report").hidden = true; $("b-copy").disabled = true; say("Cleared. Your callsign, name, and frequency were kept.");
+    var keep = S.setup; S = blank(); S.setup.ncs = keep.ncs; S.setup.name = keep.name; 
+    $("report").hidden = true; $("b-copy").disabled = true; say("Cleared. Your callsign and name were kept.");
     boot();
   });
   $("b-uncheck").addEventListener("click", function () { S.done = {}; save(); buildScript(); });
@@ -472,10 +299,11 @@ td.n{color:var(--muted);width:2rem}
     $("phonetics").textContent = "";
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").forEach(function (c) { var s = document.createElement("span"); s.textContent = c + " \u2013 " + PH[c]; $("phonetics").appendChild(s); });
   }
-  function start(d) { S = (d && d.setup && d.rows) ? d : (load() || blank()); S.setup.date = S.setup.date || chicagoDate(); boot(); }
+  function start(d) {
+    S = (d && d.setup && d.rows) ? d : (load() || blank());
+    if (!S.setup.date || (!S.rows.length && S.setup.date < chicagoDate())) S.setup.date = chicagoDate();
+    boot();
+  }
   try { if (window.claude && claude.hot && claude.hot.snapshot) claude.hot.snapshot(function () { return S; }); } catch (e) {}
   if (window.claude && claude.hot && claude.hot.ready) claude.hot.ready(start); else start(null);
 })();
-</script>
-</body>
-</html>
