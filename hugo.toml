@@ -59,7 +59,7 @@ timeZone = "America/Chicago"
 [params]
   enableIntegrity = false
   relatedPostsCount = 3
-  description = "All things amateur radio, for everyone in Jasper and Poweshiek Counties and beyond. New hams and the curious are always welcome!"
+  description = "All things amateur radio, for everyone in Central Iowa and beyond. New hams and the curious are always welcome!"
   author = "Newton Amateur Radio Association"
   heroTitleLine1 = "Newton Amateur Radio Association, Inc"
   heroTitleLine2 = ""
@@ -107,7 +107,6 @@ timeZone = "America/Chicago"
     lightTheme = "catppuccin-frappe"
 
   [params.copyright]
-    startYear = 1984
     owner = "Newton Amateur Radio Association, Inc"
 
   [params.admonitions]
