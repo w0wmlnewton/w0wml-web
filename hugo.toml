@@ -126,7 +126,7 @@ timeZone = "America/Chicago"
   title = "Newton Amateur Radio Association | W0WML"
 
   [languages.en.params]
-    description = "All things amateur radio, for everyone in Jasper and Poweshiek Counties and beyond. New hams and the curious are always welcome!"
+    description = "All things amateur radio, for everyone in Central Iowa and beyond. New hams and the curious are always welcome!"
     heroTitleLine1 = "Newton Amateur Radio Association, Inc"
     heroTitleLine2 = ""
     custom404Message = "Sorry, the page you are looking for could not be found."
